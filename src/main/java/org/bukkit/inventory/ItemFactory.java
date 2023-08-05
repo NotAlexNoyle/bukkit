@@ -158,7 +158,7 @@ public interface ItemFactory {
      */
     @Deprecated
     @NotNull
-    ItemType updateMaterial(@NotNull final ItemMeta meta, @NotNull final ItemType material) throws IllegalArgumentException;
+    ItemType updateItemType(@NotNull final ItemMeta meta, @NotNull final ItemType itemType) throws IllegalArgumentException;
 
     /**
      * Gets a {@link ItemType} representing the spawn egg for the provided
@@ -166,8 +166,8 @@ public interface ItemFactory {
      * Will return null for EntityTypes that do not have a corresponding spawn egg.
      *
      * @param type the entity type
-     * @return the Material of this EntityTypes spawn egg or null
+     * @return the item type of this EntityTypes spawn egg or null
      */
     @Nullable
-    ItemType getSpawnEgg(@NotNull EntityType type);
+    ItemType getSpawnEgg(@NotNull EntityType<?> type);
 }
