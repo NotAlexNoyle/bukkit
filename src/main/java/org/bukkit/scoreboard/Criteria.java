@@ -234,9 +234,7 @@ public interface Criteria {
      *
      * @param statistic the statistic for which to get a criteria
      * @param itemType the relevant itemType
-     *
      * @return the criteria
-     *
      * @throws IllegalArgumentException if {@link Statistic#getType()} is anything other than {@link Type#ITEM}
      */
     @NotNull
@@ -311,9 +309,7 @@ public interface Criteria {
      *
      * @param statistic the statistic for which to get a criteria
      * @param entityType the relevant entity type
-     *
      * @return the criteria
-     *
      * @throws IllegalArgumentException if {@link Statistic#getType()} is not {@link Type#ENTITY}
      */
     @NotNull
@@ -345,7 +341,6 @@ public interface Criteria {
      * see {@link #statistic(Statistic, EntityType)}
      *
      * @param statistic the statistic for which to get a criteria
-     *
      * @return the criteria
      */
     @NotNull
@@ -358,7 +353,6 @@ public interface Criteria {
      * Get (or create) a new {@link Criteria} by its name.
      *
      * @param name the criteria name
-     *
      * @return the created criteria
      */
     @NotNull
