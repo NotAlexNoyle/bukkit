@@ -3,6 +3,7 @@ package org.bukkit.inventory;
 import org.bukkit.Color;
 import org.bukkit.Server;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -158,4 +159,15 @@ public interface ItemFactory {
     @Deprecated
     @NotNull
     ItemType updateItemType(@NotNull final ItemMeta meta, @NotNull final ItemType itemType) throws IllegalArgumentException;
+
+    /**
+     * Gets a {@link ItemType} representing the spawn egg for the provided
+     * {@link EntityType}. <br>
+     * Will return null for EntityTypes that do not have a corresponding spawn egg.
+     *
+     * @param type the entity type
+     * @return the item type of this EntityTypes spawn egg or null
+     */
+    @Nullable
+    ItemType getSpawnEgg(@NotNull EntityType<?> type);
 }
