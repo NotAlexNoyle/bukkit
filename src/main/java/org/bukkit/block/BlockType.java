@@ -3053,7 +3053,7 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
     /**
      * Returns true if this BlockType has a corresponding {@link ItemType}.
      *
-     * @return true if there is an ItemType with the same key, otherwise false
+     * @return true if there is a corresponding ItemType, otherwise false
      * @see #getItemType()
      */
     boolean hasItemType();

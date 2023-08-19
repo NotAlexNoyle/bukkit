@@ -1282,7 +1282,7 @@ public interface ItemType extends Keyed, Translatable {
     /**
      * Returns true if this ItemType has a corresponding {@link BlockType}.
      *
-     * @return true if there is a BlockType with the same key, otherwise false
+     * @return true if there is a corresponding BlockType, otherwise false
      * @see #getBlockType()
      */
     boolean hasBlockType();
