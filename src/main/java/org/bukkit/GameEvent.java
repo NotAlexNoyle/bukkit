@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
  * Represents a generic Mojang game event.
  */
 public abstract class GameEvent implements Keyed {
+
     public static final GameEvent BLOCK_ACTIVATE = getEvent("block_activate");
     public static final GameEvent BLOCK_ATTACH = getEvent("block_attach");
     public static final GameEvent BLOCK_CHANGE = getEvent("block_change");
@@ -98,10 +99,12 @@ public abstract class GameEvent implements Keyed {
     }
 
     @NotNull
-    private static GameEvent getEvent(@NotNull String vanilla) {
-        NamespacedKey namespacedKey = NamespacedKey.minecraft(vanilla);
+    private static GameEvent getEvent(@NotNull String key) {
+        NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
         GameEvent gameEvent = Registry.GAME_EVENT.get(namespacedKey);
+
         Preconditions.checkNotNull(gameEvent, "No GameEvent found for %s. This is a bug.", namespacedKey);
+
         return gameEvent;
     }
 }
