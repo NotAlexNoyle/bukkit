@@ -139,7 +139,7 @@ public class Wood extends MaterialData {
             case LEGACY_LOG:
             case LEGACY_LEAVES:
                 firstType = true;
-                // fall through to next switch statement below
+            // fall through to next switch statement below
             case LEGACY_LOG_2:
             case LEGACY_LEAVES_2:
                 switch (species) {
