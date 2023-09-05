@@ -10976,7 +10976,11 @@ public enum Material implements Keyed, Translatable {
      * @return true if this material can be used in this World.
      */
     public boolean isEnabledByFeature(@NotNull World world) {
-        return Bukkit.getDataPackManager().isEnabledByFeature(this, world);
+        if (isItem()) {
+            return Bukkit.getDataPackManager().isEnabledByFeature(asItemType(), world);
+        }
+
+        return Bukkit.getDataPackManager().isEnabledByFeature(asBlockType(), world);
     }
 
     /**

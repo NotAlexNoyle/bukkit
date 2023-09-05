@@ -6,6 +6,7 @@ import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Translatable;
+import org.bukkit.World;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.AnaloguePowerable;
 import org.bukkit.block.data.Bisected;
@@ -3210,4 +3211,12 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      * @return True if this block type is an air block.
      */
     boolean isAir();
+
+    /**
+     * Gets if the BlockType is enabled by the features in a world.
+     *
+     * @param world the world to check
+     * @return true if this BlockType can be used in this World.
+     */
+    boolean isEnabledByFeature(@NotNull World world);
 }

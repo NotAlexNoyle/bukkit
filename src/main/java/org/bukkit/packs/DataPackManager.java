@@ -1,10 +1,11 @@
 package org.bukkit.packs;
 
 import java.util.Collection;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.block.BlockType;
 import org.bukkit.entity.EntityType;
+import org.bukkit.inventory.ItemType;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -51,13 +52,22 @@ public interface DataPackManager {
     public Collection<DataPack> getDisabledDataPacks(@NotNull World world);
 
     /**
-     * Gets if the Material is enabled for use by the features in World.
+     * Gets if the ItemType is enabled for use by the features in World.
      *
-     * @param material Material to check (needs to be an {@link Material#isItem()} or {@link Material#isBlock()})
+     * @param itemType ItemType to check
      * @param world World to check
-     * @return {@code True} if the Item/Block related to the material is enabled
+     * @return {@code True} if the ItemType is enabled
      */
-    public boolean isEnabledByFeature(@NotNull Material material, @NotNull World world);
+    public boolean isEnabledByFeature(@NotNull ItemType itemType, @NotNull World world);
+
+    /**
+     * Gets if the BlockType is enabled for use by the features in World.
+     *
+     * @param blockType BlockType to check
+     * @param world World to check
+     * @return {@code True} if the BlockType is enabled
+     */
+    public boolean isEnabledByFeature(@NotNull BlockType<?> blockType, @NotNull World world);
 
     /**
      * Gets if the EntityType is enabled for use by the Features in World.

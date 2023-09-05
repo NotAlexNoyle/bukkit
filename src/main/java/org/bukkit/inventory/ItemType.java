@@ -6,6 +6,7 @@ import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Translatable;
+import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.BlockType;
@@ -1371,4 +1372,12 @@ public interface ItemType extends Keyed, Translatable {
      */
     @Nullable
     CreativeCategory getCreativeCategory();
+
+    /**
+     * Gets if the ItemType is enabled by the features in a world.
+     *
+     * @param world the world to check
+     * @return true if this ItemType can be used in this World.
+     */
+    boolean isEnabledByFeature(@NotNull World world);
 }
