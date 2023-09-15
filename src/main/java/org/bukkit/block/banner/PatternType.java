@@ -100,20 +100,6 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
     }
 
     /**
-     * @param name of the pattern type.
-     * @return the pattern type with the given name.
-     * @deprecated only for backwards compatibility, use {@link Registry#get(NamespacedKey)} instead.
-     */
-    @NotNull
-    @Deprecated
-    public static PatternType valueOf(@NotNull String name) {
-        name = convertLegacy(name);
-        PatternType patternType = Registry.BANNER_PATTERN.get(NamespacedKey.fromString(name.toLowerCase()));
-        Preconditions.checkArgument(patternType != null, "No pattern type found with the name %s", name);
-        return patternType;
-    }
-
-    /**
      * @return an array of all known pattern types.
      * @deprecated use {@link Registry#iterator()}.
      */
@@ -121,32 +107,5 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
     @Deprecated
     public static PatternType[] values() {
         return Lists.newArrayList(Registry.BANNER_PATTERN).toArray(new PatternType[0]);
-    }
-
-    private static String convertLegacy(String from) {
-        if (from == null) {
-            return null;
-        }
-
-        switch (from.toLowerCase()) {
-            case "stripe_small":
-                return "small_stripes";
-            case "diagonal_left_mirror":
-                return "diagonal_up_left";
-            case "diagonal_right_mirror":
-                return "diagonal_right";
-            case "diagonal_right":
-                return "diagonal_up_right";
-            case "circle_middle":
-                return "circle";
-            case "rhombus_middle":
-                return "rhombus";
-            case "half_vertical_mirror":
-                return "half_vertical_right";
-            case "half_horizontal_mirror":
-                return "half_horizontal_bottom";
-        }
-
-        return from;
     }
 }
