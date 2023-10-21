@@ -8,6 +8,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public abstract class MusicInstrument implements Keyed {
+
     public static final MusicInstrument PONDER_GOAT_HORN = getInstrument("ponder_goat_horn");
     public static final MusicInstrument SING_GOAT_HORN = getInstrument("sing_goat_horn");
     public static final MusicInstrument SEEK_GOAT_HORN = getInstrument("seek_goat_horn");
@@ -43,10 +44,12 @@ public abstract class MusicInstrument implements Keyed {
     }
 
     @NotNull
-    private static MusicInstrument getInstrument(@NotNull String name) {
-        NamespacedKey namespacedKey = NamespacedKey.minecraft(name);
+    private static MusicInstrument getInstrument(@NotNull String key) {
+        NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
         MusicInstrument instrument = Registry.INSTRUMENT.get(namespacedKey);
+
         Preconditions.checkNotNull(instrument, "No MusicInstrument found for %s. This is a bug.", namespacedKey);
+
         return instrument;
     }
 }

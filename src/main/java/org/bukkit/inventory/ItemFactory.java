@@ -7,6 +7,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -154,9 +155,9 @@ public interface ItemFactory {
      * @param itemType item type
      * @return updated item type
      * @throws IllegalArgumentException if bad item type or data
-     * @deprecated for internal use only
+     * @apiNote for internal use only
      */
-    @Deprecated
+    @ApiStatus.Internal
     @NotNull
     ItemType updateItemType(@NotNull final ItemMeta meta, @NotNull final ItemType itemType) throws IllegalArgumentException;
 

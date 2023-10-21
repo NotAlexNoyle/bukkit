@@ -1,7 +1,5 @@
 package org.bukkit.support;
 
-import org.bukkit.TestServer;
-
 /**
  *  If you are getting: java.lang.ExceptionInInitializerError
  *

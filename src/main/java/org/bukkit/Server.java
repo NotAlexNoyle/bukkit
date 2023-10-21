@@ -1633,7 +1633,7 @@ public interface Server extends PluginMessageRecipient {
      * @return the tag or null
      */
     @Nullable
-    <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<T> clazz);
+    <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<? super T> clazz);
 
     /**
      * Gets a all tags which have been defined within the server.
@@ -1649,7 +1649,7 @@ public interface Server extends PluginMessageRecipient {
      * @return all defined tags
      */
     @NotNull
-    <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<T> clazz);
+    <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<? super T> clazz);
 
     /**
      * Gets the specified {@link LootTable}.
@@ -1704,7 +1704,7 @@ public interface Server extends PluginMessageRecipient {
      * @return the corresponding registry or null if not present
      */
     @Nullable
-    <T extends Keyed> Registry<? extends T> getRegistry(@NotNull Class<T> tClass);
+    <T extends Keyed> Registry<T> getRegistry(@NotNull Class<? super T> tClass);
 
     /**
      * @return the unsafe values instance

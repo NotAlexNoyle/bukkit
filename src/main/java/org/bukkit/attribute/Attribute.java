@@ -58,6 +58,10 @@ public abstract class Attribute extends OldEnum<Attribute> implements Keyed {
      */
     public static final Attribute GENERIC_LUCK = getAttribute("generic.luck");
     /**
+     * Maximum absorption of an Entity.
+     */
+    public static final Attribute GENERIC_MAX_ABSORPTION = getAttribute("generic.max_absorption");
+    /**
      * Strength with which a horse will jump.
      */
     public static final Attribute HORSE_JUMP_STRENGTH = getAttribute("horse.jump_strength");

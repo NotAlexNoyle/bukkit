@@ -7,6 +7,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 import org.bukkit.advancement.Advancement;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Biome;
@@ -51,6 +53,12 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
         @Override
         public Advancement get(@NotNull NamespacedKey key) {
             return Bukkit.getAdvancement(key);
+        }
+
+        @NotNull
+        @Override
+        public Stream<Advancement> stream() {
+            return StreamSupport.stream(spliterator(), false);
         }
 
         @NotNull
@@ -105,6 +113,12 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
 
         @NotNull
         @Override
+        public Stream<KeyedBossBar> stream() {
+            return StreamSupport.stream(spliterator(), false);
+        }
+
+        @NotNull
+        @Override
         public Iterator<KeyedBossBar> iterator() {
             return Bukkit.getBossBars();
         }
@@ -154,13 +168,13 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
     @Deprecated
     Registry<Material> MATERIAL = new SimpleRegistry<>(Material.class, (mat) -> !mat.isLegacy());
     /**
-     * Server particle types.
+     * Server particles.
      *
      * @see Particle
      */
     Registry<Particle<?>> PARTICLE_TYPE = Objects.requireNonNull(Bukkit.getRegistry(Particle.class), "No registry present for Particle. This is a bug.");
     /**
-     * Server potion types.
+     * Server potions.
      *
      * @see PotionType
      */
@@ -233,6 +247,12 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
         public MemoryKey<?> get(@NotNull NamespacedKey key) {
             return MemoryKey.getByKey(key);
         }
+
+        @NotNull
+        @Override
+        public Stream<MemoryKey<?>> stream() {
+            return StreamSupport.stream(spliterator(), false);
+        }
     };
     /**
      * Server fluids.
@@ -267,6 +287,14 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
      */
     @Nullable
     T get(@NotNull NamespacedKey key);
+
+    /**
+     * Returns a new stream, which contains all registry items, which are registered to the registry.
+     *
+     * @return a stream of all registry items
+     */
+    @NotNull
+    Stream<T> stream();
 
     /**
      * Attempts to match the registered object with the given key.
@@ -310,6 +338,12 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
         @Override
         public T get(@NotNull NamespacedKey key) {
             return map.get(key);
+        }
+
+        @NotNull
+        @Override
+        public Stream<T> stream() {
+            return StreamSupport.stream(spliterator(), false);
         }
 
         @NotNull
