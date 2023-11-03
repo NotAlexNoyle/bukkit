@@ -37,6 +37,12 @@ public class PotionEffectTypeWrapper extends PotionEffectType {
         return PotionEffectType.getByKey(getKey());
     }
 
+    @NotNull
+    @Override
+    public PotionEffect createEffect(int duration, int amplifier) {
+        return getType().createEffect(duration, amplifier);
+    }
+
     @Override
     public boolean isInstant() {
         return getType().isInstant();

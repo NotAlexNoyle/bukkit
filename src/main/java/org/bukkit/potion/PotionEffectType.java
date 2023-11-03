@@ -208,9 +208,7 @@ public abstract class PotionEffectType implements Keyed {
      * @see PotionBrewer#createEffect(PotionEffectType, int, int)
      */
     @NotNull
-    public PotionEffect createEffect(int duration, int amplifier) {
-        return new PotionEffect(this, isInstant() ? 1 : (int) (duration * getDurationModifier()), amplifier);
-    }
+    public abstract PotionEffect createEffect(int duration, int amplifier);
 
     /**
      * Returns whether the effect of this type happens once, immediately.
@@ -260,9 +258,11 @@ public abstract class PotionEffectType implements Keyed {
      *
      * @param key key to fetch
      * @return Resulting PotionEffectType, or null if not found
+     * @deprecated only for backwards compatibility, use {@link Registry#get(NamespacedKey)} instead.
      */
     @Contract("null -> null")
     @Nullable
+    @Deprecated
     public static PotionEffectType getByKey(@Nullable NamespacedKey key) {
         return Registry.POTION_EFFECT_TYPE.get(key);
     }
@@ -277,7 +277,20 @@ public abstract class PotionEffectType implements Keyed {
     @Deprecated
     @Nullable
     public static PotionEffectType getById(int id) {
-        return ID_MAP.get(id);
+        PotionEffectType type = ID_MAP.get(id);
+
+        if (type != null) {
+            return type;
+        }
+
+        for (PotionEffectType other : Registry.POTION_EFFECT_TYPE) {
+            if (other.getId() == id) {
+                ID_MAP.put(id, other);
+                return other;
+            }
+        }
+
+        return null;
     }
 
     /**

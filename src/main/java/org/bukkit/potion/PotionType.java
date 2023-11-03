@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * This enum reflects and matches each potion state that can be obtained from
+ * This class reflects and matches each potion state that can be obtained from
  * the Creative mode inventory
  */
 public abstract class PotionType extends OldEnum<PotionType> implements Keyed {

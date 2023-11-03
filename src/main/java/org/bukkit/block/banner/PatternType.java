@@ -88,15 +88,19 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
             return null;
         }
 
-        return byString.computeIfAbsent(identifier, id -> {
-            for (PatternType patternType : Registry.BANNER_PATTERN) {
-                if (identifier.equals(patternType.getIdentifier())) {
-                    return patternType;
-                }
-            }
+        PatternType patternType = byString.get(identifier);
+        if (patternType != null) {
+            return patternType;
+        }
 
-            return null;
-        });
+        for (PatternType type : Registry.BANNER_PATTERN) {
+            if (identifier.equals(type.getIdentifier())) {
+                byString.put(identifier, type);
+                return type;
+            }
+        }
+
+        return null;
     }
 
     /**
