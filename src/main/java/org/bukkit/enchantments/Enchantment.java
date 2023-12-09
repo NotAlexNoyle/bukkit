@@ -215,7 +215,9 @@ public abstract class Enchantment implements Keyed {
     private static Enchantment getEnchantment(@NotNull String key) {
         NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
         Enchantment enchantment = Registry.ENCHANTMENT.get(namespacedKey);
+
         Preconditions.checkNotNull(enchantment, "No Enchantment found for %s. This is a bug.", namespacedKey);
+
         return enchantment;
     }
 
@@ -325,6 +327,7 @@ public abstract class Enchantment implements Keyed {
         if (name == null) {
             return null;
         }
+
         name = convertLegacy(name);
         return getByKey(NamespacedKey.fromString(name.toLowerCase()));
     }
@@ -340,35 +343,6 @@ public abstract class Enchantment implements Keyed {
     public static Enchantment[] values() {
         return Lists.newArrayList(Registry.ENCHANTMENT).toArray(new Enchantment[0]);
     }
-
-    /**
-     * Registers an enchantment with the given ID and object.
-     * <p>
-     * Generally not to be used from within a plugin.
-     *
-     * @param enchantment Enchantment to register
-     * @deprecated only for backwards compatibility, has no effect.
-     */
-    @Deprecated
-    public static void registerEnchantment(@NotNull Enchantment enchantment) {}
-
-    /**
-     * Checks if this is accepting Enchantment registrations.
-     *
-     * @return True if the server Implementation may add enchantments
-     * @deprecated only for backwards compatibility, has no effect.
-     */
-    @Deprecated
-    public static boolean isAcceptingRegistrations() {
-        return false;
-    }
-
-    /**
-     * Stops accepting any enchantment registrations
-     * @deprecated only for backwards compatibility, has no effect.
-     */
-    @Deprecated
-    public static void stopAcceptingRegistrations() {}
 
     private static String convertLegacy(String from) {
         if (from == null) {

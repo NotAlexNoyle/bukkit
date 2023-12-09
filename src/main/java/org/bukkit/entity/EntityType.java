@@ -7,6 +7,7 @@ import com.google.common.collect.Lists;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Location;
+import org.bukkit.MinecraftExperimental;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Translatable;
@@ -21,6 +22,7 @@ import org.bukkit.entity.minecart.StorageMinecart;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.OldEnum;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -288,6 +290,12 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     public static final EntityType<ItemDisplay> ITEM_DISPLAY = getEntityType("item_display");
     public static final EntityType<Sniffer> SNIFFER = getEntityType("sniffer");
     public static final EntityType<TextDisplay> TEXT_DISPLAY = getEntityType("text_display");
+    @MinecraftExperimental
+    @ApiStatus.Experimental
+    public static final EntityType<Breeze> BREEZE = getEntityType("breeze");
+    @MinecraftExperimental
+    @ApiStatus.Experimental
+    public static final EntityType<WindCharge> WIND_CHARGE = getEntityType("wind_charge");
     /**
      * A fishing line and bobber.
      */

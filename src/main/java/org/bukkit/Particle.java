@@ -120,6 +120,16 @@ public abstract class Particle<D> extends OldEnum<Particle<D>> implements Keyed 
     public static final Particle<Integer> SHRIEK = getParticle("shriek");
     public static final Particle<Void> CHERRY_LEAVES = getParticle("cherry_leaves");
     public static final Particle<Void> EGG_CRACK = getParticle("egg_crack");
+    public static final Particle<Void> DUST_PLUME = getParticle("dust_plume");
+    public static final Particle<Void> WHITE_SMOKE = getParticle("white_smoke");
+    @MinecraftExperimental
+    public static final Particle<Void> GUST = getParticle("gust");
+    @MinecraftExperimental
+    public static final Particle<Void> GUST_EMITTER = getParticle("gust_emitter");
+    @MinecraftExperimental
+    public static final Particle<Void> GUST_DUST = getParticle("gust_dust");
+    @MinecraftExperimental
+    public static final Particle<Void> TRIAL_SPAWNER_DETECTION = getParticle("trial_spawner_detection");
     /**
      * Uses {@link BlockData} as DataType
      */

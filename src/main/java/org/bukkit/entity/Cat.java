@@ -63,7 +63,7 @@ public interface Cat extends Tameable, Sittable {
         @NotNull
         private static Type getType(@NotNull String key) {
             NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
-            Type type = Registry.CAT_TYPE.get(namespacedKey);
+            Type type = Registry.CAT_VARIANT.get(namespacedKey);
             Preconditions.checkNotNull(type, "No cat type found for %s. This is a bug.", namespacedKey);
             return type;
         }
@@ -76,7 +76,7 @@ public interface Cat extends Tameable, Sittable {
         @NotNull
         @Deprecated
         public static Type valueOf(@NotNull String name) {
-            Type type = Registry.CAT_TYPE.get(NamespacedKey.fromString(name.toLowerCase()));
+            Type type = Registry.CAT_VARIANT.get(NamespacedKey.fromString(name.toLowerCase()));
             Preconditions.checkArgument(type != null, "No cat type found with the name %s", name);
             return type;
         }
@@ -88,7 +88,7 @@ public interface Cat extends Tameable, Sittable {
         @NotNull
         @Deprecated
         public static Type[] values() {
-            return Lists.newArrayList(Registry.CAT_TYPE).toArray(new Type[0]);
+            return Lists.newArrayList(Registry.CAT_VARIANT).toArray(new Type[0]);
         }
     }
 }

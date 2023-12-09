@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
  * Represents a type of potion and its effect on an entity.
  */
 public abstract class PotionEffectType implements Keyed {
-    protected static final BiMap<Integer, PotionEffectType> ID_MAP = HashBiMap.create();
+    private static final BiMap<Integer, PotionEffectType> ID_MAP = HashBiMap.create();
 
     /**
      * Increases movement speed.
@@ -182,6 +182,7 @@ public abstract class PotionEffectType implements Keyed {
      * \o/.
      */
     public static final PotionEffectType HERO_OF_THE_VILLAGE = getPotionEffectType(32, "hero_of_the_village");
+
     /**
      * Causes the player's vision to dim occasionally.
      */
@@ -190,7 +191,7 @@ public abstract class PotionEffectType implements Keyed {
     @NotNull
     private static PotionEffectType getPotionEffectType(int typeId, @NotNull String key) {
         NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
-        PotionEffectType potionEffectType = Registry.POTION_EFFECT_TYPE.get(namespacedKey);
+        PotionEffectType potionEffectType = Registry.EFFECT.get(namespacedKey);
         Preconditions.checkNotNull(potionEffectType, "No PotionEffectType found for %s. This is a bug.", namespacedKey);
         if (typeId > 0) {
             ID_MAP.put(typeId, potionEffectType);
@@ -264,7 +265,11 @@ public abstract class PotionEffectType implements Keyed {
     @Nullable
     @Deprecated
     public static PotionEffectType getByKey(@Nullable NamespacedKey key) {
-        return Registry.POTION_EFFECT_TYPE.get(key);
+        if (key == null) {
+            return null;
+        }
+
+        return Registry.EFFECT.get(key);
     }
 
     /**
@@ -283,7 +288,7 @@ public abstract class PotionEffectType implements Keyed {
             return type;
         }
 
-        for (PotionEffectType other : Registry.POTION_EFFECT_TYPE) {
+        for (PotionEffectType other : Registry.EFFECT) {
             if (other.getId() == id) {
                 ID_MAP.put(id, other);
                 return other;
@@ -305,7 +310,7 @@ public abstract class PotionEffectType implements Keyed {
     public static PotionEffectType getByName(@NotNull String name) {
         Preconditions.checkArgument(name != null, "name cannot be null");
         name = convertLegacy(name);
-        return Registry.POTION_EFFECT_TYPE.get(NamespacedKey.fromString(name.toLowerCase(java.util.Locale.ENGLISH)));
+        return Registry.EFFECT.get(NamespacedKey.fromString(name.toLowerCase(java.util.Locale.ENGLISH)));
     }
 
     /**
@@ -315,26 +320,8 @@ public abstract class PotionEffectType implements Keyed {
     @NotNull
     @Deprecated
     public static PotionEffectType[] values() {
-        return Lists.newArrayList(Registry.POTION_EFFECT_TYPE).toArray(new PotionEffectType[0]);
+        return Lists.newArrayList(Registry.EFFECT).toArray(new PotionEffectType[0]);
     }
-
-    /**
-     * Registers an effect type with the given object.
-     * <p>
-     * Generally not to be used from within a plugin.
-     *
-     * @param type PotionType to register
-     * @deprecated only for backwards compatibility, has no effect.
-     */
-    @Deprecated
-    public static void registerPotionEffectType(@NotNull PotionEffectType type) {}
-
-    /**
-     * Stops accepting any effect type registrations.
-     * @deprecated only for backwards compatibility, has no effect.
-     */
-    @Deprecated
-    public static void stopAcceptingRegistrations() {}
 
     private static String convertLegacy(String from) {
         if (from == null) {
