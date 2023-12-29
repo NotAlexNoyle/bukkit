@@ -81,7 +81,7 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     /**
      * A flying large fireball, as thrown by a Ghast for example.
      */
-    public static final EntityType<Fireball> FIREBALL = getEntityType("fireball", 12);
+    public static final EntityType<LargeFireball> FIREBALL = getEntityType("fireball", 12);
     /**
      * A flying small fireball, such as thrown by a Blaze or player.
      */
