@@ -106,7 +106,20 @@ public abstract class Art extends OldEnum<Art> implements Keyed {
     @Deprecated
     @Nullable
     public static Art getById(int id) {
-        return BY_ID.get(id);
+        Art art = BY_ID.get(id);
+
+        if (art != null) {
+            return art;
+        }
+
+        for (Art other : Registry.ART) {
+            if (other.getId() == id) {
+                BY_ID.put(id, other);
+                return other;
+            }
+        }
+
+        return null;
     }
 
     /**

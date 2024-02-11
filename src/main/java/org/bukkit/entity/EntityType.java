@@ -7,6 +7,7 @@ import com.google.common.collect.Lists;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Location;
+import org.bukkit.MinecraftExperimental;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Translatable;
@@ -21,6 +22,7 @@ import org.bukkit.entity.minecart.StorageMinecart;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.OldEnum;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -79,7 +81,7 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     /**
      * A flying large fireball, as thrown by a Ghast for example.
      */
-    public static final EntityType<Fireball> FIREBALL = getEntityType("fireball", 12);
+    public static final EntityType<LargeFireball> FIREBALL = getEntityType("fireball", 12);
     /**
      * A flying small fireball, such as thrown by a Blaze or player.
      */
@@ -288,6 +290,12 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     public static final EntityType<ItemDisplay> ITEM_DISPLAY = getEntityType("item_display");
     public static final EntityType<Sniffer> SNIFFER = getEntityType("sniffer");
     public static final EntityType<TextDisplay> TEXT_DISPLAY = getEntityType("text_display");
+    @MinecraftExperimental
+    @ApiStatus.Experimental
+    public static final EntityType<Breeze> BREEZE = getEntityType("breeze");
+    @MinecraftExperimental
+    @ApiStatus.Experimental
+    public static final EntityType<WindCharge> WIND_CHARGE = getEntityType("wind_charge");
     /**
      * A fishing line and bobber.
      */
@@ -336,6 +344,14 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
 
     @Nullable
     public abstract Class<E> getEntityClass();
+
+    /**
+     * Gets if this EntityType is enabled by feature in a world.
+     *
+     * @param world the world to check
+     * @return true if this EntityType can be used to spawn an Entity for this World.
+     */
+    public abstract boolean isEnabledByFeature(@NotNull World world);
 
     /**
      * Gets the entity type name.
@@ -477,15 +493,5 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
         }
 
         return from;
-    }
-
-    /**
-     * Gets if this EntityType is enabled by feature in a world.
-     *
-     * @param world the world to check
-     * @return true if this EntityType can be used to spawn an Entity for this World.
-     */
-    public boolean isEnabledByFeature(@NotNull World world) {
-        return Bukkit.getDataPackManager().isEnabledByFeature(this, world);
     }
 }

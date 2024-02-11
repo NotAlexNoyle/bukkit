@@ -44,6 +44,7 @@ import org.bukkit.block.data.type.ChiseledBookshelf;
 import org.bukkit.block.data.type.Cocoa;
 import org.bukkit.block.data.type.CommandBlock;
 import org.bukkit.block.data.type.Comparator;
+import org.bukkit.block.data.type.CopperBulb;
 import org.bukkit.block.data.type.CoralWallFan;
 import org.bukkit.block.data.type.DaylightDetector;
 import org.bukkit.block.data.type.DecoratedPot;
@@ -112,7 +113,7 @@ import org.jetbrains.annotations.Nullable;
 
 public interface BlockType<B extends BlockData> extends Keyed, Translatable {
     //<editor-fold desc="BlockTypes" defaultstate="collapsed">
-    BlockType<BlockData> AIR = getBlockType("air");
+        BlockType<BlockData> AIR = getBlockType("air");
     BlockType<BlockData> STONE = getBlockType("stone");
     BlockType<BlockData> GRANITE = getBlockType("granite");
     BlockType<BlockData> POLISHED_GRANITE = getBlockType("polished_granite");
@@ -478,7 +479,7 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      */
     BlockType<Piston> STICKY_PISTON = getBlockType("sticky_piston");
     BlockType<BlockData> COBWEB = getBlockType("cobweb");
-    BlockType<BlockData> GRASS = getBlockType("grass");
+    BlockType<BlockData> SHORT_GRASS = getBlockType("short_grass");
     BlockType<BlockData> FERN = getBlockType("fern");
     BlockType<BlockData> DEAD_BUSH = getBlockType("dead_bush");
     BlockType<BlockData> SEAGRASS = getBlockType("seagrass");
@@ -850,7 +851,6 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      * BlockData: {@link Fence}
      */
     BlockType<Fence> OAK_FENCE = getBlockType("oak_fence");
-    BlockType<BlockData> PUMPKIN = getBlockType("pumpkin");
     BlockType<BlockData> NETHERRACK = getBlockType("netherrack");
     BlockType<BlockData> SOUL_SAND = getBlockType("soul_sand");
     BlockType<BlockData> SOUL_SOIL = getBlockType("soul_soil");
@@ -976,6 +976,7 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      * BlockData: {@link Fence}
      */
     BlockType<Fence> GLASS_PANE = getBlockType("glass_pane");
+    BlockType<BlockData> PUMPKIN = getBlockType("pumpkin");
     BlockType<BlockData> MELON = getBlockType("melon");
     /**
      * BlockData: {@link Directional}
@@ -1398,7 +1399,10 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      */
     BlockType<Stairs> BAMBOO_MOSAIC_STAIRS = getBlockType("bamboo_mosaic_stairs");
     BlockType<BlockData> SLIME_BLOCK = getBlockType("slime_block");
-    BlockType<BlockData> BARRIER = getBlockType("barrier");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> BARRIER = getBlockType("barrier");
     /**
      * BlockData: {@link Light}
      */
@@ -2804,6 +2808,46 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      */
     BlockType<AmethystCluster> SMALL_AMETHYST_BUD = getBlockType("small_amethyst_bud");
     BlockType<BlockData> TUFF = getBlockType("tuff");
+    /**
+     * BlockData: {@link Slab}
+     */
+    BlockType<Slab> TUFF_SLAB = getBlockType("tuff_slab");
+    /**
+     * BlockData: {@link Stairs}
+     */
+    BlockType<Stairs> TUFF_STAIRS = getBlockType("tuff_stairs");
+    /**
+     * BlockData: {@link Wall}
+     */
+    BlockType<Wall> TUFF_WALL = getBlockType("tuff_wall");
+    BlockType<BlockData> POLISHED_TUFF = getBlockType("polished_tuff");
+    /**
+     * BlockData: {@link Slab}
+     */
+    BlockType<Slab> POLISHED_TUFF_SLAB = getBlockType("polished_tuff_slab");
+    /**
+     * BlockData: {@link Stairs}
+     */
+    BlockType<Stairs> POLISHED_TUFF_STAIRS = getBlockType("polished_tuff_stairs");
+    /**
+     * BlockData: {@link Wall}
+     */
+    BlockType<Wall> POLISHED_TUFF_WALL = getBlockType("polished_tuff_wall");
+    BlockType<BlockData> CHISELED_TUFF = getBlockType("chiseled_tuff");
+    BlockType<BlockData> TUFF_BRICKS = getBlockType("tuff_bricks");
+    /**
+     * BlockData: {@link Slab}
+     */
+    BlockType<Slab> TUFF_BRICK_SLAB = getBlockType("tuff_brick_slab");
+    /**
+     * BlockData: {@link Stairs}
+     */
+    BlockType<Stairs> TUFF_BRICK_STAIRS = getBlockType("tuff_brick_stairs");
+    /**
+     * BlockData: {@link Wall}
+     */
+    BlockType<Wall> TUFF_BRICK_WALL = getBlockType("tuff_brick_wall");
+    BlockType<BlockData> CHISELED_TUFF_BRICKS = getBlockType("chiseled_tuff_bricks");
     BlockType<BlockData> CALCITE = getBlockType("calcite");
     BlockType<BlockData> TINTED_GLASS = getBlockType("tinted_glass");
     BlockType<BlockData> POWDER_SNOW = getBlockType("powder_snow");
@@ -2828,16 +2872,24 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      * BlockData: {@link SculkShrieker}
      */
     BlockType<SculkShrieker> SCULK_SHRIEKER = getBlockType("sculk_shrieker");
-    BlockType<BlockData> OXIDIZED_COPPER = getBlockType("oxidized_copper");
-    BlockType<BlockData> WEATHERED_COPPER = getBlockType("weathered_copper");
-    BlockType<BlockData> EXPOSED_COPPER = getBlockType("exposed_copper");
     BlockType<BlockData> COPPER_BLOCK = getBlockType("copper_block");
+    BlockType<BlockData> EXPOSED_COPPER = getBlockType("exposed_copper");
+    BlockType<BlockData> WEATHERED_COPPER = getBlockType("weathered_copper");
+    BlockType<BlockData> OXIDIZED_COPPER = getBlockType("oxidized_copper");
     BlockType<BlockData> COPPER_ORE = getBlockType("copper_ore");
     BlockType<BlockData> DEEPSLATE_COPPER_ORE = getBlockType("deepslate_copper_ore");
     BlockType<BlockData> OXIDIZED_CUT_COPPER = getBlockType("oxidized_cut_copper");
     BlockType<BlockData> WEATHERED_CUT_COPPER = getBlockType("weathered_cut_copper");
     BlockType<BlockData> EXPOSED_CUT_COPPER = getBlockType("exposed_cut_copper");
     BlockType<BlockData> CUT_COPPER = getBlockType("cut_copper");
+    BlockType<BlockData> OXIDIZED_CHISELED_COPPER = getBlockType("oxidized_chiseled_copper");
+    BlockType<BlockData> WEATHERED_CHISELED_COPPER = getBlockType("weathered_chiseled_copper");
+    BlockType<BlockData> EXPOSED_CHISELED_COPPER = getBlockType("exposed_chiseled_copper");
+    BlockType<BlockData> CHISELED_COPPER = getBlockType("chiseled_copper");
+    BlockType<BlockData> WAXED_OXIDIZED_CHISELED_COPPER = getBlockType("waxed_oxidized_chiseled_copper");
+    BlockType<BlockData> WAXED_WEATHERED_CHISELED_COPPER = getBlockType("waxed_weathered_chiseled_copper");
+    BlockType<BlockData> WAXED_EXPOSED_CHISELED_COPPER = getBlockType("waxed_exposed_chiseled_copper");
+    BlockType<BlockData> WAXED_CHISELED_COPPER = getBlockType("waxed_chiseled_copper");
     /**
      * BlockData: {@link Stairs}
      */
@@ -2910,6 +2962,134 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      * BlockData: {@link Slab}
      */
     BlockType<Slab> WAXED_CUT_COPPER_SLAB = getBlockType("waxed_cut_copper_slab");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> COPPER_DOOR = getBlockType("copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> EXPOSED_COPPER_DOOR = getBlockType("exposed_copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> OXIDIZED_COPPER_DOOR = getBlockType("oxidized_copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> WEATHERED_COPPER_DOOR = getBlockType("weathered_copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> WAXED_COPPER_DOOR = getBlockType("waxed_copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> WAXED_EXPOSED_COPPER_DOOR = getBlockType("waxed_exposed_copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> WAXED_OXIDIZED_COPPER_DOOR = getBlockType("waxed_oxidized_copper_door");
+    /**
+     * BlockData: {@link Door}
+     */
+    BlockType<Door> WAXED_WEATHERED_COPPER_DOOR = getBlockType("waxed_weathered_copper_door");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> COPPER_TRAPDOOR = getBlockType("copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> EXPOSED_COPPER_TRAPDOOR = getBlockType("exposed_copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> OXIDIZED_COPPER_TRAPDOOR = getBlockType("oxidized_copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> WEATHERED_COPPER_TRAPDOOR = getBlockType("weathered_copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> WAXED_COPPER_TRAPDOOR = getBlockType("waxed_copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> WAXED_EXPOSED_COPPER_TRAPDOOR = getBlockType("waxed_exposed_copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> WAXED_OXIDIZED_COPPER_TRAPDOOR = getBlockType("waxed_oxidized_copper_trapdoor");
+    /**
+     * BlockData: {@link TrapDoor}
+     */
+    BlockType<TrapDoor> WAXED_WEATHERED_COPPER_TRAPDOOR = getBlockType("waxed_weathered_copper_trapdoor");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> COPPER_GRATE = getBlockType("copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> EXPOSED_COPPER_GRATE = getBlockType("exposed_copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> WEATHERED_COPPER_GRATE = getBlockType("weathered_copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> OXIDIZED_COPPER_GRATE = getBlockType("oxidized_copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> WAXED_COPPER_GRATE = getBlockType("waxed_copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> WAXED_EXPOSED_COPPER_GRATE = getBlockType("waxed_exposed_copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> WAXED_WEATHERED_COPPER_GRATE = getBlockType("waxed_weathered_copper_grate");
+    /**
+     * BlockData: {@link Waterlogged}
+     */
+    BlockType<Waterlogged> WAXED_OXIDIZED_COPPER_GRATE = getBlockType("waxed_oxidized_copper_grate");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> COPPER_BULB = getBlockType("copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> EXPOSED_COPPER_BULB = getBlockType("exposed_copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> WEATHERED_COPPER_BULB = getBlockType("weathered_copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> OXIDIZED_COPPER_BULB = getBlockType("oxidized_copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> WAXED_COPPER_BULB = getBlockType("waxed_copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> WAXED_EXPOSED_COPPER_BULB = getBlockType("waxed_exposed_copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> WAXED_WEATHERED_COPPER_BULB = getBlockType("waxed_weathered_copper_bulb");
+    /**
+     * BlockData: {@link CopperBulb}
+     */
+    BlockType<CopperBulb> WAXED_OXIDIZED_COPPER_BULB = getBlockType("waxed_oxidized_copper_bulb");
     /**
      * BlockData: {@link LightningRod}
      */
@@ -3041,6 +3221,14 @@ public interface BlockType<B extends BlockData> extends Keyed, Translatable {
      * BlockData: {@link DecoratedPot}
      */
     BlockType<DecoratedPot> DECORATED_POT = getBlockType("decorated_pot");
+    /**
+     * BlockData: {@link Crafter}
+     */
+    BlockType<org.bukkit.block.data.type.Crafter> CRAFTER = getBlockType("crafter");
+    /**
+     * BlockData: {@link TrialSpawner}
+     */
+    BlockType<org.bukkit.block.data.type.TrialSpawner> TRIAL_SPAWNER = getBlockType("trial_spawner");
     //</editor-fold>
 
     @NotNull

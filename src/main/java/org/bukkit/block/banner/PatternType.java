@@ -70,8 +70,11 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
      * this pattern type
      *
      * @return the pattern's identifier
+     * @see #getKey
+     * @deprecated magic value
      */
     @NotNull
+    @Deprecated
     public abstract String getIdentifier();
 
     /**
@@ -80,23 +83,30 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
      *
      * @param identifier the identifier
      * @return the matched pattern type or null
+     * @see Registry#BANNER_PATTERN
+     * @deprecated magic value, use {@link Registry#get(NamespacedKey)} instead
      */
     @Contract("null -> null")
     @Nullable
+    @Deprecated
     public static PatternType getByIdentifier(@Nullable String identifier) {
         if (identifier == null) {
             return null;
         }
 
-        return byString.computeIfAbsent(identifier, id -> {
-            for (PatternType patternType : Registry.BANNER_PATTERN) {
-                if (identifier.equals(patternType.getIdentifier())) {
-                    return patternType;
-                }
-            }
+        PatternType patternType = byString.get(identifier);
+        if (patternType != null) {
+            return patternType;
+        }
 
-            return null;
-        });
+        for (PatternType type : Registry.BANNER_PATTERN) {
+            if (identifier.equals(type.getIdentifier())) {
+                byString.put(identifier, type);
+                return type;
+            }
+        }
+
+        return null;
     }
 
     /**

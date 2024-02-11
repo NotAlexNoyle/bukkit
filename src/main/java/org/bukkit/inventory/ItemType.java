@@ -28,6 +28,19 @@ public interface ItemType extends Keyed, Translatable {
     ItemType POLISHED_DEEPSLATE = getItemType("polished_deepslate");
     ItemType CALCITE = getItemType("calcite");
     ItemType TUFF = getItemType("tuff");
+    ItemType TUFF_SLAB = getItemType("tuff_slab");
+    ItemType TUFF_STAIRS = getItemType("tuff_stairs");
+    ItemType TUFF_WALL = getItemType("tuff_wall");
+    ItemType CHISELED_TUFF = getItemType("chiseled_tuff");
+    ItemType POLISHED_TUFF = getItemType("polished_tuff");
+    ItemType POLISHED_TUFF_SLAB = getItemType("polished_tuff_slab");
+    ItemType POLISHED_TUFF_STAIRS = getItemType("polished_tuff_stairs");
+    ItemType POLISHED_TUFF_WALL = getItemType("polished_tuff_wall");
+    ItemType TUFF_BRICKS = getItemType("tuff_bricks");
+    ItemType TUFF_BRICK_SLAB = getItemType("tuff_brick_slab");
+    ItemType TUFF_BRICK_STAIRS = getItemType("tuff_brick_stairs");
+    ItemType TUFF_BRICK_WALL = getItemType("tuff_brick_wall");
+    ItemType CHISELED_TUFF_BRICKS = getItemType("chiseled_tuff_bricks");
     ItemType DRIPSTONE_BLOCK = getItemType("dripstone_block");
     ItemType GRASS_BLOCK = getItemType("grass_block");
     ItemType DIRT = getItemType("dirt");
@@ -97,6 +110,10 @@ public interface ItemType extends Keyed, Translatable {
     ItemType EXPOSED_COPPER = getItemType("exposed_copper");
     ItemType WEATHERED_COPPER = getItemType("weathered_copper");
     ItemType OXIDIZED_COPPER = getItemType("oxidized_copper");
+    ItemType CHISELED_COPPER = getItemType("chiseled_copper");
+    ItemType EXPOSED_CHISELED_COPPER = getItemType("exposed_chiseled_copper");
+    ItemType WEATHERED_CHISELED_COPPER = getItemType("weathered_chiseled_copper");
+    ItemType OXIDIZED_CHISELED_COPPER = getItemType("oxidized_chiseled_copper");
     ItemType CUT_COPPER = getItemType("cut_copper");
     ItemType EXPOSED_CUT_COPPER = getItemType("exposed_cut_copper");
     ItemType WEATHERED_CUT_COPPER = getItemType("weathered_cut_copper");
@@ -113,6 +130,10 @@ public interface ItemType extends Keyed, Translatable {
     ItemType WAXED_EXPOSED_COPPER = getItemType("waxed_exposed_copper");
     ItemType WAXED_WEATHERED_COPPER = getItemType("waxed_weathered_copper");
     ItemType WAXED_OXIDIZED_COPPER = getItemType("waxed_oxidized_copper");
+    ItemType WAXED_CHISELED_COPPER = getItemType("waxed_chiseled_copper");
+    ItemType WAXED_EXPOSED_CHISELED_COPPER = getItemType("waxed_exposed_chiseled_copper");
+    ItemType WAXED_WEATHERED_CHISELED_COPPER = getItemType("waxed_weathered_chiseled_copper");
+    ItemType WAXED_OXIDIZED_CHISELED_COPPER = getItemType("waxed_oxidized_chiseled_copper");
     ItemType WAXED_CUT_COPPER = getItemType("waxed_cut_copper");
     ItemType WAXED_EXPOSED_CUT_COPPER = getItemType("waxed_exposed_cut_copper");
     ItemType WAXED_WEATHERED_CUT_COPPER = getItemType("waxed_weathered_cut_copper");
@@ -188,7 +209,7 @@ public interface ItemType extends Keyed, Translatable {
     ItemType CHISELED_SANDSTONE = getItemType("chiseled_sandstone");
     ItemType CUT_SANDSTONE = getItemType("cut_sandstone");
     ItemType COBWEB = getItemType("cobweb");
-    ItemType GRASS = getItemType("grass");
+    ItemType SHORT_GRASS = getItemType("short_grass");
     ItemType FERN = getItemType("fern");
     ItemType AZALEA = getItemType("azalea");
     ItemType FLOWERING_AZALEA = getItemType("flowering_azalea");
@@ -715,6 +736,14 @@ public interface ItemType extends Keyed, Translatable {
     ItemType BAMBOO_DOOR = getItemType("bamboo_door");
     ItemType CRIMSON_DOOR = getItemType("crimson_door");
     ItemType WARPED_DOOR = getItemType("warped_door");
+    ItemType COPPER_DOOR = getItemType("copper_door");
+    ItemType EXPOSED_COPPER_DOOR = getItemType("exposed_copper_door");
+    ItemType WEATHERED_COPPER_DOOR = getItemType("weathered_copper_door");
+    ItemType OXIDIZED_COPPER_DOOR = getItemType("oxidized_copper_door");
+    ItemType WAXED_COPPER_DOOR = getItemType("waxed_copper_door");
+    ItemType WAXED_EXPOSED_COPPER_DOOR = getItemType("waxed_exposed_copper_door");
+    ItemType WAXED_WEATHERED_COPPER_DOOR = getItemType("waxed_weathered_copper_door");
+    ItemType WAXED_OXIDIZED_COPPER_DOOR = getItemType("waxed_oxidized_copper_door");
     ItemType IRON_TRAPDOOR = getItemType("iron_trapdoor");
     ItemType OAK_TRAPDOOR = getItemType("oak_trapdoor");
     ItemType SPRUCE_TRAPDOOR = getItemType("spruce_trapdoor");
@@ -727,6 +756,14 @@ public interface ItemType extends Keyed, Translatable {
     ItemType BAMBOO_TRAPDOOR = getItemType("bamboo_trapdoor");
     ItemType CRIMSON_TRAPDOOR = getItemType("crimson_trapdoor");
     ItemType WARPED_TRAPDOOR = getItemType("warped_trapdoor");
+    ItemType COPPER_TRAPDOOR = getItemType("copper_trapdoor");
+    ItemType EXPOSED_COPPER_TRAPDOOR = getItemType("exposed_copper_trapdoor");
+    ItemType WEATHERED_COPPER_TRAPDOOR = getItemType("weathered_copper_trapdoor");
+    ItemType OXIDIZED_COPPER_TRAPDOOR = getItemType("oxidized_copper_trapdoor");
+    ItemType WAXED_COPPER_TRAPDOOR = getItemType("waxed_copper_trapdoor");
+    ItemType WAXED_EXPOSED_COPPER_TRAPDOOR = getItemType("waxed_exposed_copper_trapdoor");
+    ItemType WAXED_WEATHERED_COPPER_TRAPDOOR = getItemType("waxed_weathered_copper_trapdoor");
+    ItemType WAXED_OXIDIZED_COPPER_TRAPDOOR = getItemType("waxed_oxidized_copper_trapdoor");
     ItemType OAK_FENCE_GATE = getItemType("oak_fence_gate");
     ItemType SPRUCE_FENCE_GATE = getItemType("spruce_fence_gate");
     ItemType BIRCH_FENCE_GATE = getItemType("birch_fence_gate");
@@ -956,6 +993,7 @@ public interface ItemType extends Keyed, Translatable {
     ItemType RED_BED = getItemType("red_bed");
     ItemType BLACK_BED = getItemType("black_bed");
     ItemType COOKIE = getItemType("cookie");
+    ItemType CRAFTER = getItemType("crafter");
     ItemType FILLED_MAP = getItemType("filled_map");
     ItemType SHEARS = getItemType("shears");
     ItemType MELON_SLICE = getItemType("melon_slice");
@@ -987,6 +1025,7 @@ public interface ItemType extends Keyed, Translatable {
     ItemType BAT_SPAWN_EGG = getItemType("bat_spawn_egg");
     ItemType BEE_SPAWN_EGG = getItemType("bee_spawn_egg");
     ItemType BLAZE_SPAWN_EGG = getItemType("blaze_spawn_egg");
+    ItemType BREEZE_SPAWN_EGG = getItemType("breeze_spawn_egg");
     ItemType CAT_SPAWN_EGG = getItemType("cat_spawn_egg");
     ItemType CAMEL_SPAWN_EGG = getItemType("camel_spawn_egg");
     ItemType CAVE_SPIDER_SPAWN_EGG = getItemType("cave_spider_spawn_egg");
@@ -1270,6 +1309,24 @@ public interface ItemType extends Keyed, Translatable {
     ItemType SHELTER_POTTERY_SHERD = getItemType("shelter_pottery_sherd");
     ItemType SKULL_POTTERY_SHERD = getItemType("skull_pottery_sherd");
     ItemType SNORT_POTTERY_SHERD = getItemType("snort_pottery_sherd");
+    ItemType COPPER_GRATE = getItemType("copper_grate");
+    ItemType EXPOSED_COPPER_GRATE = getItemType("exposed_copper_grate");
+    ItemType WEATHERED_COPPER_GRATE = getItemType("weathered_copper_grate");
+    ItemType OXIDIZED_COPPER_GRATE = getItemType("oxidized_copper_grate");
+    ItemType WAXED_COPPER_GRATE = getItemType("waxed_copper_grate");
+    ItemType WAXED_EXPOSED_COPPER_GRATE = getItemType("waxed_exposed_copper_grate");
+    ItemType WAXED_WEATHERED_COPPER_GRATE = getItemType("waxed_weathered_copper_grate");
+    ItemType WAXED_OXIDIZED_COPPER_GRATE = getItemType("waxed_oxidized_copper_grate");
+    ItemType COPPER_BULB = getItemType("copper_bulb");
+    ItemType EXPOSED_COPPER_BULB = getItemType("exposed_copper_bulb");
+    ItemType WEATHERED_COPPER_BULB = getItemType("weathered_copper_bulb");
+    ItemType OXIDIZED_COPPER_BULB = getItemType("oxidized_copper_bulb");
+    ItemType WAXED_COPPER_BULB = getItemType("waxed_copper_bulb");
+    ItemType WAXED_EXPOSED_COPPER_BULB = getItemType("waxed_exposed_copper_bulb");
+    ItemType WAXED_WEATHERED_COPPER_BULB = getItemType("waxed_weathered_copper_bulb");
+    ItemType WAXED_OXIDIZED_COPPER_BULB = getItemType("waxed_oxidized_copper_bulb");
+    ItemType TRIAL_SPAWNER = getItemType("trial_spawner");
+    ItemType TRIAL_KEY = getItemType("trial_key");
     //</editor-fold>
 
     @NotNull
