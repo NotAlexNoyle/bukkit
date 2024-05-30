@@ -122,7 +122,7 @@ public class PlayerStatisticIncrementEvent extends PlayerEvent implements Cancel
      * @return the EntityType of the statistic
      */
     @Nullable
-    public EntityType<?> getEntityType() {
+    public EntityType getEntityType() {
         return entityType;
     }
 

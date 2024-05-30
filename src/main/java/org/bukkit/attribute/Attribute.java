@@ -5,13 +5,14 @@ import com.google.common.collect.Lists;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
+import org.bukkit.Translatable;
 import org.bukkit.util.OldEnum;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Types of attributes which may be present on an {@link Attributable}.
  */
-public abstract class Attribute extends OldEnum<Attribute> implements Keyed {
+public abstract class Attribute extends OldEnum<Attribute> implements Keyed, Translatable {
 
     /**
      * Maximum health of an Entity.
@@ -54,6 +55,10 @@ public abstract class Attribute extends OldEnum<Attribute> implements Keyed {
      */
     public static final Attribute GENERIC_ARMOR_TOUGHNESS = getAttribute("generic.armor_toughness");
     /**
+     * The fall damage multiplier of an Entity.
+     */
+    public static final Attribute GENERIC_FALL_DAMAGE_MULTIPLIER = getAttribute("generic.fall_damage_multiplier");
+    /**
      * Luck bonus of an Entity.
      */
     public static final Attribute GENERIC_LUCK = getAttribute("generic.luck");
@@ -62,9 +67,37 @@ public abstract class Attribute extends OldEnum<Attribute> implements Keyed {
      */
     public static final Attribute GENERIC_MAX_ABSORPTION = getAttribute("generic.max_absorption");
     /**
-     * Strength with which a horse will jump.
+     * The distance which an Entity can fall without damage.
      */
-    public static final Attribute HORSE_JUMP_STRENGTH = getAttribute("horse.jump_strength");
+    public static final Attribute GENERIC_SAFE_FALL_DISTANCE = getAttribute("generic.safe_fall_distance");
+    /**
+     * The relative scale of an Entity.
+     */
+    public static final Attribute GENERIC_SCALE = getAttribute("generic.scale");
+    /**
+     * The height which an Entity can walk over.
+     */
+    public static final Attribute GENERIC_STEP_HEIGHT = getAttribute("generic.step_height");
+    /**
+     * The gravity applied to an Entity.
+     */
+    public static final Attribute GENERIC_GRAVITY = getAttribute("generic.gravity");
+    /**
+     * Strength with which an Entity will jump.
+     */
+    public static final Attribute GENERIC_JUMP_STRENGTH = getAttribute("generic.jump_strength");
+    /**
+     * The block reach distance of a Player.
+     */
+    public static final Attribute PLAYER_BLOCK_INTERACTION_RANGE = getAttribute("player.block_interaction_range");
+    /**
+     * The entity reach distance of a Player.
+     */
+    public static final Attribute PLAYER_ENTITY_INTERACTION_RANGE = getAttribute("player.entity_interaction_range");
+    /**
+     * Block break speed of a Player.
+     */
+    public static final Attribute PLAYER_BLOCK_BREAK_SPEED = getAttribute("player.block_break_speed");
     /**
      * Chance of a zombie to spawn reinforcements.
      */

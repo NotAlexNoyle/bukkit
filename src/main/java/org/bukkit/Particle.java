@@ -2,6 +2,7 @@ package org.bukkit;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import org.bukkit.MinecraftExperimental.Requires;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.OldEnum;
@@ -22,7 +23,10 @@ public abstract class Particle<D> extends OldEnum<Particle<D>> implements Keyed 
     public static final Particle<Void> LARGE_SMOKE = getParticle("large_smoke");
     public static final Particle<Void> EFFECT = getParticle("effect");
     public static final Particle<Void> INSTANT_EFFECT = getParticle("instant_effect");
-    public static final Particle<Void> ENTITY_EFFECT = getParticle("entity_effect");
+    /**
+     * Uses {@link Color} as DataType
+     */
+    public static final Particle<Color> ENTITY_EFFECT = getParticle("entity_effect");
     public static final Particle<Void> AMBIENT_ENTITY_EFFECT = getParticle("ambient_entity_effect");
     public static final Particle<Void> WITCH = getParticle("witch");
     public static final Particle<Void> DRIPPING_WATER = getParticle("dripping_water");
@@ -115,21 +119,48 @@ public abstract class Particle<D> extends OldEnum<Particle<D>> implements Keyed 
     public static final Particle<Void> SCRAPE = getParticle("scrape");
     public static final Particle<Void> SONIC_BOOM = getParticle("sonic_boom");
     public static final Particle<Void> SCULK_SOUL = getParticle("sculk_soul");
+    /**
+     * Use {@link Float} as DataType
+     */
     public static final Particle<Float> SCULK_CHARGE = getParticle("sculk_charge");
     public static final Particle<Void> SCULK_CHARGE_POP = getParticle("sculk_charge_pop");
+    /**
+     * Use {@link Integer} as DataType
+     */
     public static final Particle<Integer> SHRIEK = getParticle("shriek");
     public static final Particle<Void> CHERRY_LEAVES = getParticle("cherry_leaves");
     public static final Particle<Void> EGG_CRACK = getParticle("egg_crack");
     public static final Particle<Void> DUST_PLUME = getParticle("dust_plume");
     public static final Particle<Void> WHITE_SMOKE = getParticle("white_smoke");
-    @MinecraftExperimental
+    @MinecraftExperimental(Requires.UPDATE_1_21)
     public static final Particle<Void> GUST = getParticle("gust");
-    @MinecraftExperimental
-    public static final Particle<Void> GUST_EMITTER = getParticle("gust_emitter");
-    @MinecraftExperimental
-    public static final Particle<Void> GUST_DUST = getParticle("gust_dust");
-    @MinecraftExperimental
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> SMALL_GUST = getParticle("small_gust");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> GUST_EMITTER_LARGE= getParticle("gust_emitter_large");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> GUST_EMITTER_SMALL = getParticle("gust_emitter_small");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
     public static final Particle<Void> TRIAL_SPAWNER_DETECTION = getParticle("trial_spawner_detection");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> TRIAL_SPAWNER_DETECTION_OMINOUS = getParticle("trial_spawner_detection_ominous");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> VAULT_CONNECTION = getParticle("vault_connection");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> INFESTED = getParticle("infested");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> ITEM_COBWEB = getParticle("item_cobweb");
+    /**
+     * Uses {@link BlockData} as DataType
+     */
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<BlockData> DUST_PILLAR = getParticle("dust_pillar");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> OMINOUS_SPAWNING = getParticle("ominous_spawning");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> RAID_OMEN = getParticle("raid_omen");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Particle<Void> TRIAL_OMEN = getParticle("trial_omen");
     /**
      * Uses {@link BlockData} as DataType
      */
@@ -218,7 +249,6 @@ public abstract class Particle<D> extends OldEnum<Particle<D>> implements Keyed 
     @NotNull
     @Deprecated
     public static Particle<?> valueOf(@NotNull String name) {
-        name = convertLegacy(name);
         Particle<?> particle = Registry.PARTICLE_TYPE.get(NamespacedKey.fromString(name.toLowerCase()));
         Preconditions.checkArgument(particle != null, "No particle found with the name %s", name);
         return particle;
@@ -232,82 +262,5 @@ public abstract class Particle<D> extends OldEnum<Particle<D>> implements Keyed 
     @Deprecated
     public static Particle<?>[] values() {
         return Lists.newArrayList(Registry.PARTICLE_TYPE).toArray(new Particle[0]);
-    }
-
-    private static String convertLegacy(String from) {
-        if (from == null) {
-            return null;
-        }
-
-        switch (from.toLowerCase()) {
-            case "explosion_normal":
-                return "poof";
-            case "explosion_large":
-                return "explosion";
-            case "explosion_huge":
-                return "explosion_emitter";
-            case "fireworks_spark":
-                return "firework";
-            case "water_bubble":
-                return "bubble";
-            case "water_splash":
-                return "splash";
-            case "water_wake":
-                return "fishing";
-            case "suspended":
-                return "underwater";
-            case "suspended_depth":
-                return "underwater";
-            case "crit_magic":
-                return "enchanted_hit";
-            case "smoke_normal":
-                return "smoke";
-            case "smoke_large":
-                return "large_smoke";
-            case "spell":
-                return "effect";
-            case "spell_instant":
-                return "instant_effect";
-            case "spell_mob":
-                return "entity_effect";
-            case "spell_mob_ambient":
-                return "ambient_entity_effect";
-            case "spell_witch":
-                return "witch";
-            case "drip_water":
-                return "dripping_water";
-            case "drip_lava":
-                return "dripping_lava";
-            case "villager_angry":
-                return "angry_villager";
-            case "villager_happy":
-                return "happy_villager";
-            case "town_aura":
-                return "mycelium";
-            case "enchantment_table":
-                return "enchant";
-            case "redstone":
-                return "dust";
-            case "snowball":
-                return "item_snowball";
-            case "snow_shovel":
-                return "item_snowball";
-            case "slime":
-                return "item_slime";
-            case "item_crack":
-                return "item";
-            case "block_crack":
-                return "block";
-            case "block_dust":
-                return "block";
-            case "water_drop":
-                return "rain";
-            case "mob_appearance":
-                return "elder_guardian";
-            case "totem":
-                return "totem_of_undying";
-        }
-
-        return from;
     }
 }

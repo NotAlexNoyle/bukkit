@@ -18,7 +18,7 @@ public interface Arrow extends AbstractArrow {
      * @deprecated Upgraded / extended potions are now their own {@link PotionType} use {@link #setBasePotionType} instead.
      */
     @Deprecated
-    void setBasePotionData(@NotNull PotionData data);
+    void setBasePotionData(@Nullable PotionData data);
 
     /**
      * Returns the potion data about the base potion
@@ -26,7 +26,7 @@ public interface Arrow extends AbstractArrow {
      * @return a PotionData object
      * @deprecated Upgraded / extended potions are now their own {@link PotionType} use {@link #getBasePotionType()} instead.
      */
-    @NotNull
+    @Nullable
     @Deprecated
     PotionData getBasePotionData();
 
@@ -35,14 +35,14 @@ public interface Arrow extends AbstractArrow {
      *
      * @param type PotionType to set the base potion state to
      */
-    void setBasePotionType(@NotNull PotionType type);
+    void setBasePotionType(@Nullable PotionType type);
 
     /**
      * Returns the potion type about the base potion
      *
      * @return a PotionType object
      */
-    @NotNull
+    @Nullable
     PotionType getBasePotionType();
 
     /**

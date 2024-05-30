@@ -17,7 +17,7 @@ public class FurnaceExtractEvent extends BlockExpEvent {
 
     @Deprecated
     public FurnaceExtractEvent(@NotNull Player player, @NotNull Block block, @NotNull Material itemType, int itemAmount, int exp) {
-        this(player, block, itemType.asItemType(), itemAmount, exp);
+        this(player, block, itemType != null ? itemType.asItemType() : null, itemAmount, exp);
     }
 
     public FurnaceExtractEvent(@NotNull Player player, @NotNull Block block, @NotNull ItemType itemType, int itemAmount, int exp) {

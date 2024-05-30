@@ -6,6 +6,9 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.Biome;
 import org.bukkit.block.data.BlockData;
+import org.bukkit.damage.DamageEffect;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.CreativeCategory;
@@ -15,6 +18,7 @@ import org.bukkit.inventory.ItemType;
 import org.bukkit.material.MaterialData;
 import org.bukkit.plugin.InvalidPluginException;
 import org.bukkit.plugin.PluginDescriptionFile;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,12 +94,36 @@ public interface UnsafeValues {
 
     String getItemTranslationKey(Material material);
 
+    String getTranslationKey(EntityType entityType);
+
     String getTranslationKey(ItemStack itemStack);
 
     @Nullable
     FeatureFlag getFeatureFlag(@NotNull NamespacedKey key);
 
-    EntityType<Entity> getUnkownEntityType();
+    @ApiStatus.Internal
+    @Nullable
+    DamageEffect getDamageEffect(@NotNull String key);
 
+    /**
+     * Create a new {@link DamageSource.Builder}.
+     *
+     * @param damageType the {@link DamageType} to use
+     * @return a {@link DamageSource.Builder}
+     */
+    @ApiStatus.Internal
+    @NotNull
+    DamageSource.Builder createDamageSourceBuilder(@NotNull DamageType damageType);
+
+    @ApiStatus.Internal
+    String get(Class<?> aClass, String value);
+
+    @ApiStatus.Internal
+    <B extends Keyed> B get(Registry<B> registry, NamespacedKey key);
+
+    @ApiStatus.Internal
+    EntityType getUnkownEntityType();
+
+    @ApiStatus.Internal
     Biome getCustomBiome();
 }

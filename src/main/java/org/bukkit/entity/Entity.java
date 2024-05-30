@@ -395,7 +395,9 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
      * Record the last {@link EntityDamageEvent} inflicted on this entity
      *
      * @param event a {@link EntityDamageEvent}
+     * @deprecated method is for internal use only and will be removed
      */
+    @Deprecated(forRemoval = true)
     public void setLastDamageCause(@Nullable EntityDamageEvent event);
 
     /**
@@ -534,9 +536,7 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
      * will need to be called before the entity is visible to a given player.
      *
      * @param visible default visibility status
-     * @apiNote draft API
      */
-    @ApiStatus.Experimental
     public void setVisibleByDefault(boolean visible);
 
     /**
@@ -547,9 +547,7 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
      * will need to be called before the entity is visible to a given player.
      *
      * @return default visibility status
-     * @apiNote draft API
      */
-    @ApiStatus.Experimental
     public boolean isVisibleByDefault();
 
     /**
@@ -563,7 +561,6 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
      * @return the players tracking this entity, or an empty set if none
      */
     @NotNull
-    @ApiStatus.Experimental
     Set<Player> getTrackedBy();
 
     /**
@@ -728,6 +725,17 @@ public interface Entity extends Metadatable, CommandSender, Nameable, Persistent
      * @return whether the entity has been spawned in a world
      */
     boolean isInWorld();
+
+    /**
+     * Get this entity as an NBT string.
+     * <p>
+     * This string should not be relied upon as a serializable value.
+     *
+     * @return the NBT string or null if one cannot be made
+     */
+    @Nullable
+    @ApiStatus.Experimental
+    String getAsString();
 
     /**
      * Crates an {@link EntitySnapshot} representing the current state of this entity.

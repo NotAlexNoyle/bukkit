@@ -8,6 +8,7 @@ import org.bukkit.Color;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
+import org.bukkit.Translatable;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Represents a type of potion and its effect on an entity.
  */
-public abstract class PotionEffectType implements Keyed {
+public abstract class PotionEffectType implements Keyed, Translatable {
     private static final BiMap<Integer, PotionEffectType> ID_MAP = HashBiMap.create();
 
     /**
@@ -172,7 +173,7 @@ public abstract class PotionEffectType implements Keyed {
     public static final PotionEffectType DOLPHINS_GRACE = getPotionEffectType(30, "dolphins_grace");
 
     /**
-     * Triggers a raid when the player enters a village.<br>
+     * Triggers an ominous event when the player enters a village or trial chambers.<br>
      * oof.
      */
     public static final PotionEffectType BAD_OMEN = getPotionEffectType(31, "bad_omen");
@@ -187,6 +188,36 @@ public abstract class PotionEffectType implements Keyed {
      * Causes the player's vision to dim occasionally.
      */
     public static final PotionEffectType DARKNESS = getPotionEffectType(33, "darkness");
+
+    /**
+     * Causes trial spawners to become ominous.
+     */
+    public static final PotionEffectType TRIAL_OMEN = getPotionEffectType(34, "trial_omen");
+
+    /**
+     * Triggers a raid when a player enters a village.
+     */
+    public static final PotionEffectType RAID_OMEN = getPotionEffectType(35, "raid_omen");
+
+    /**
+     * Emits a wind burst upon death.
+     */
+    public static final PotionEffectType WIND_CHARGED = getPotionEffectType(36, "wind_charged");
+
+    /**
+     * Creates cobwebs upon death.
+     */
+    public static final PotionEffectType WEAVING = getPotionEffectType(37, "weaving");
+
+    /**
+     * Causes slimes to spawn upon death.
+     */
+    public static final PotionEffectType OOZING = getPotionEffectType(38, "oozing");
+
+    /**
+     * Chance of spawning silverfish when hurt.
+     */
+    public static final PotionEffectType INFESTED = getPotionEffectType(39, "infested");
 
     @NotNull
     private static PotionEffectType getPotionEffectType(int typeId, @NotNull String key) {
@@ -217,6 +248,14 @@ public abstract class PotionEffectType implements Keyed {
      * @return whether this type is normally instant
      */
     public abstract boolean isInstant();
+
+    /**
+     * Returns the {@link PotionEffectTypeCategory category} of this effect type.
+     *
+     * @return the category
+     */
+    @NotNull
+    public abstract PotionEffectTypeCategory getCategory();
 
     /**
      * Returns the color of this effect type.
@@ -309,7 +348,6 @@ public abstract class PotionEffectType implements Keyed {
     @Deprecated
     public static PotionEffectType getByName(@NotNull String name) {
         Preconditions.checkArgument(name != null, "name cannot be null");
-        name = convertLegacy(name);
         return Registry.EFFECT.get(NamespacedKey.fromString(name.toLowerCase(java.util.Locale.ENGLISH)));
     }
 
@@ -321,34 +359,5 @@ public abstract class PotionEffectType implements Keyed {
     @Deprecated
     public static PotionEffectType[] values() {
         return Lists.newArrayList(Registry.EFFECT).toArray(new PotionEffectType[0]);
-    }
-
-    private static String convertLegacy(String from) {
-        if (from == null) {
-            return null;
-        }
-
-        switch (from.toLowerCase()) {
-            case "slow":
-                return "slowness";
-            case "fast_digging":
-                return "haste";
-            case "slow_digging":
-                return "mining_fatigue";
-            case "increase_damage":
-                return "strength";
-            case "heal":
-                return "instant_health";
-            case "harm":
-                return "instant_damage";
-            case "jump":
-                return "jump_boost";
-            case "confusion":
-                return "nausea";
-            case "damage_resistance":
-                return "resistance";
-        }
-
-        return from;
     }
 }

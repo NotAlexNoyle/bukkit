@@ -5,6 +5,8 @@ import com.google.common.collect.Lists;
 import java.util.HashMap;
 import java.util.Map;
 import org.bukkit.Keyed;
+import org.bukkit.MinecraftExperimental;
+import org.bukkit.MinecraftExperimental.Requires;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.util.OldEnum;
@@ -54,6 +56,10 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
     public static final PatternType MOJANG = getPatternType("mojang");
     public static final PatternType GLOBE = getPatternType("globe");
     public static final PatternType PIGLIN = getPatternType("piglin");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PatternType FLOW = getPatternType("flow");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PatternType GUSTER = getPatternType("guster");
 
     @NotNull
     private static PatternType getPatternType(@NotNull String key) {
@@ -74,7 +80,7 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
      * @deprecated magic value
      */
     @NotNull
-    @Deprecated
+    @Deprecated(forRemoval = true)
     public abstract String getIdentifier();
 
     /**
@@ -88,7 +94,7 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
      */
     @Contract("null -> null")
     @Nullable
-    @Deprecated
+    @Deprecated(forRemoval = true)
     public static PatternType getByIdentifier(@Nullable String identifier) {
         if (identifier == null) {
             return null;

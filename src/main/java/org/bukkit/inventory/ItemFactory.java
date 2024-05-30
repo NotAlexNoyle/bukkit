@@ -136,10 +136,10 @@ public interface ItemFactory {
      * Create a new {@link ItemStack} given the supplied input.
      * <p>
      * The input should match the same input as expected by Minecraft's {@code /give}
-     * command. For example, "minecraft:diamond_sword{Enchantments:[{id:"minecraft:sharpness", lvl:3}]}"
+     * command. For example,
+     * <pre>"minecraft:diamond_sword[minecraft:enchantments={levels:{"minecraft:sharpness": 3}}]"</pre>
      * would yield an ItemStack of {@link ItemType#DIAMOND_SWORD} with an {@link ItemMeta}
-     * containing a level 3 {@link Enchantment#SHARPNESS}
-     * enchantment.
+     * containing a level 3 {@link Enchantment#SHARPNESS} enchantment.
      *
      * @param input the item input string
      * @return the created ItemStack
@@ -183,7 +183,7 @@ public interface ItemFactory {
      * @param item the item to enchant
      * @param level the level to use, which is the level in the enchantment table
      * @param allowTreasures allows treasure enchants, e.g. mending, if true.
-     * @return the modified ItemStack, or a copy if the ItemStack cannot be enchanted directly
+     * @return a new ItemStack containing the result of the Enchantment
      */
     @NotNull
     ItemStack enchantItem(@NotNull final Entity entity, @NotNull final ItemStack item, final int level, final boolean allowTreasures);
@@ -197,8 +197,7 @@ public interface ItemFactory {
      * @param item the item to enchant
      * @param level the level to use, which is the level in the enchantment table
      * @param allowTreasures allow the treasure enchants, e.g. mending, if true.
-     * @return the modified ItemStack, or a copy if the ItemStack cannot be
-     * enchanted directly
+     * @return a new ItemStack containing the result of the Enchantment
      */
     @NotNull
     ItemStack enchantItem(@NotNull final World world, @NotNull final ItemStack item, final int level, final boolean allowTreasures);
@@ -211,8 +210,7 @@ public interface ItemFactory {
      * @param item the item to enchant
      * @param level the level to use, which is the level in the enchantment table
      * @param allowTreasures allow treasure enchantments, e.g. mending, if true.
-     * @return the modified ItemStack, or a copy if the ItemStack cannot be
-     * enchanted directly
+     * @return a new ItemStack containing the result of the Enchantment
      */
     @NotNull
     ItemStack enchantItem(@NotNull final ItemStack item, final int level, final boolean allowTreasures);

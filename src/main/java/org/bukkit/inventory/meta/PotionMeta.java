@@ -21,7 +21,7 @@ public interface PotionMeta extends ItemMeta {
      * @deprecated Upgraded / extended potions are now their own {@link PotionType} use {@link #setBasePotionType} instead.
      */
     @Deprecated
-    void setBasePotionData(@NotNull PotionData data);
+    void setBasePotionData(@Nullable PotionData data);
 
     /**
      * Returns the potion data about the base potion
@@ -29,7 +29,7 @@ public interface PotionMeta extends ItemMeta {
      * @return a PotionData object
      * @deprecated Upgraded / extended potions are now their own {@link PotionType} use {@link #getBasePotionType()} instead.
      */
-    @NotNull
+    @Nullable
     @Deprecated
     PotionData getBasePotionData();
 
@@ -38,15 +38,22 @@ public interface PotionMeta extends ItemMeta {
      *
      * @param type PotionType to set the base potion state to
      */
-    void setBasePotionType(@NotNull PotionType type);
+    void setBasePotionType(@Nullable PotionType type);
 
     /**
      * Returns the potion type about the base potion
      *
      * @return a PotionType object
      */
-    @NotNull
+    @Nullable
     PotionType getBasePotionType();
+
+    /**
+     * Checks for the presence of a base potion type
+     *
+     * @return true if a base potion type is present
+     */
+    boolean hasBasePotionType();
 
     /**
      * Checks for the presence of custom potion effects.
@@ -100,7 +107,7 @@ public interface PotionMeta extends ItemMeta {
      *
      * @param type the potion effect type to move
      * @return true if the potion meta changed as a result of this call
-     * @deprecated use {@link #setBasePotionData(org.bukkit.potion.PotionData)}
+     * @deprecated use {@link #setBasePotionType(org.bukkit.potion.PotionType)}
      */
     @Deprecated
     boolean setMainEffect(@NotNull PotionEffectType type);

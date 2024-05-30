@@ -8,6 +8,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Location;
 import org.bukkit.MinecraftExperimental;
+import org.bukkit.MinecraftExperimental.Requires;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Translatable;
@@ -290,12 +291,22 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     public static final EntityType<ItemDisplay> ITEM_DISPLAY = getEntityType("item_display");
     public static final EntityType<Sniffer> SNIFFER = getEntityType("sniffer");
     public static final EntityType<TextDisplay> TEXT_DISPLAY = getEntityType("text_display");
-    @MinecraftExperimental
+    @MinecraftExperimental(Requires.UPDATE_1_21)
     @ApiStatus.Experimental
     public static final EntityType<Breeze> BREEZE = getEntityType("breeze");
-    @MinecraftExperimental
+    @MinecraftExperimental(Requires.UPDATE_1_21)
     @ApiStatus.Experimental
     public static final EntityType<WindCharge> WIND_CHARGE = getEntityType("wind_charge");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    @ApiStatus.Experimental
+    public static final EntityType<BreezeWindCharge> BREEZE_WIND_CHARGE = getEntityType("breeze_wind_charge");
+    public static final EntityType<Armadillo> ARMADILLO = getEntityType("armadillo");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    @ApiStatus.Experimental
+    public static final EntityType<Bogged> BOGGED = getEntityType("bogged");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    @ApiStatus.Experimental
+    public static final EntityType<OminousItemSpawner> OMINOUS_ITEM_SPAWNER = getEntityType("ominous_item_spawner");
     /**
      * A fishing line and bobber.
      */
@@ -388,7 +399,6 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
         if (name == null) {
             return null;
         }
-        name = convertLegacy(name);
         return Registry.ENTITY_TYPE.get(NamespacedKey.fromString(name.toLowerCase(java.util.Locale.ENGLISH)));
     }
 
@@ -416,7 +426,6 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     @NotNull
     @Deprecated
     public static EntityType<?> valueOf(@NotNull String name) {
-        name = convertLegacy(name);
         EntityType<?> entityType = Registry.ENTITY_TYPE.get(NamespacedKey.fromString(name.toLowerCase()));
         Preconditions.checkArgument(entityType != null, "No EntityType found with the name %s", name);
         return entityType;
@@ -430,68 +439,5 @@ public abstract class EntityType<E extends Entity> extends OldEnum<EntityType<E>
     @Deprecated
     public static EntityType<?>[] values() {
         return Lists.newArrayList(Registry.ENTITY_TYPE).toArray(new EntityType[0]);
-    }
-
-    private static String convertLegacy(String from) {
-        if (from == null) {
-            return null;
-        }
-
-        switch (from.toLowerCase()) {
-            case "xp_orb":
-                return "experience_orb";
-            case "eye_of_ender_signal":
-            case "ender_signal":
-                return "eye_of_ender";
-            case "xp_boottle":
-            case "thrown_exp_bottle":
-                return "experience_bottle";
-            case "fireworks_rocket":
-            case "firework":
-                return "firework_rocket";
-            case "evocation_fangs":
-                return "evoker_fangs";
-            case "evocation_illager":
-                return "evoker";
-            case "vindication_illager":
-                return "vindicator";
-            case "illusion_illager":
-                return "illusioner";
-            case "commandblock_minecart":
-            case "minecart_command":
-                return "command_block_minecart";
-            case "snowman":
-                return "snow_golem";
-            case "villager_golem":
-                return "iron_golem";
-            case "ender_crystal":
-                return "end_crystal";
-            case "dropped_item":
-                return "item";
-            case "leash_hitch":
-                return "leash_knot";
-            case "splash_potion":
-                return "potion";
-            case "primed_tnt":
-                return "tnt";
-            case "minecart_chest":
-                return "chest_minecart";
-            case "minecart_furnace":
-                return "furnace_minecart";
-            case "minecart_tnt":
-                return "tnt_minecart";
-            case "minecart_hopper":
-                return "hopper_minecart";
-            case "minecart_mob_spawner":
-                return "spawner_minecart";
-            case "mushroom_cow":
-                return "mooshroom";
-            case "fishing_hook":
-                return "fishing_bobber";
-            case "lightning":
-                return "lightning_bolt";
-        }
-
-        return from;
     }
 }

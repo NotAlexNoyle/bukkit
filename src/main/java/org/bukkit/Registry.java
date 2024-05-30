@@ -15,11 +15,13 @@ import org.bukkit.block.Biome;
 import org.bukkit.block.BlockType;
 import org.bukkit.block.banner.PatternType;
 import org.bukkit.boss.KeyedBossBar;
+import org.bukkit.damage.DamageType;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Cat;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Frog;
 import org.bukkit.entity.Villager;
+import org.bukkit.entity.Wolf;
 import org.bukkit.entity.memory.MemoryKey;
 import org.bukkit.generator.structure.Structure;
 import org.bukkit.generator.structure.StructureType;
@@ -27,6 +29,7 @@ import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.loot.LootTables;
+import org.bukkit.map.MapCursor;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 import org.jetbrains.annotations.ApiStatus;
@@ -95,8 +98,10 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
      * Server block types.
      *
      * @see BlockType
+     * @apiNote BlockType is not ready for public usage yet
      */
-    Registry<BlockType<?>> BLOCK = Objects.requireNonNull(Bukkit.getRegistry(BlockType.class), "No registry present for BlockType. This is a bug.");
+    @ApiStatus.Internal
+    Registry<BlockType> BLOCK = Objects.requireNonNull(Bukkit.getRegistry(BlockType.class), "No registry present for BlockType. This is a bug.");
     /**
      * Custom boss bars.
      *
@@ -151,7 +156,9 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
      * Server item types.
      *
      * @see ItemType
+     * @apiNote ItemType is not ready for public usage yet
      */
+    @ApiStatus.Internal
     Registry<ItemType> ITEM = Objects.requireNonNull(Bukkit.getRegistry(ItemType.class), "No registry present for ItemType. This is a bug.");
     /**
      * Default server loot tables.
@@ -224,6 +231,13 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
     @ApiStatus.Experimental
     Registry<TrimPattern> TRIM_PATTERN = Objects.requireNonNull(Bukkit.getRegistry(TrimPattern.class), "No registry present for TrimPattern. This is a bug.");
     /**
+     * Damage types.
+     *
+     * @see DamageType
+     */
+    @ApiStatus.Experimental
+    Registry<DamageType> DAMAGE_TYPE = Objects.requireNonNull(Bukkit.getRegistry(DamageType.class), "No registry present for DamageType. This is a bug.");
+    /**
      * Villager profession.
      *
      * @see Villager.Profession
@@ -273,6 +287,19 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
      */
     Registry<Frog.Variant> FROG_VARIANT = Objects.requireNonNull(Bukkit.getRegistry(Frog.Variant.class), "No registry present for Frog Variant. This is a bug.");
     /**
+     * Wolf variants.
+     *
+     * @see Wolf.Variant
+     */
+    Registry<Wolf.Variant> WOLF_VARIANT = Objects.requireNonNull(Bukkit.getRegistry(Wolf.Variant.class), "No registry present for Wolf Variant. This is a bug.");
+    /**
+     * Map cursor types.
+     *
+     * @see MapCursor.Type
+     */
+    @ApiStatus.Internal
+    Registry<MapCursor.Type> MAP_DECORATION_TYPE = new SimpleRegistry<>(MapCursor.Type.class);
+    /**
      * Game events.
      *
      * @see GameEvent
@@ -315,6 +342,7 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
 
     static final class SimpleRegistry<T extends Enum<T> & Keyed> implements Registry<T> {
 
+        private final Class<T> type;
         private final Map<NamespacedKey, T> map;
 
         protected SimpleRegistry(@NotNull Class<T> type) {
@@ -331,6 +359,7 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
             }
 
             map = builder.build();
+            this.type = type;
         }
 
         @Nullable
@@ -349,6 +378,12 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
         @Override
         public Iterator<T> iterator() {
             return map.values().iterator();
+        }
+
+        @ApiStatus.Internal
+        @Deprecated(since = "1.20.6", forRemoval = true)
+        public Class<T> getType() {
+            return this.type;
         }
     }
 }
