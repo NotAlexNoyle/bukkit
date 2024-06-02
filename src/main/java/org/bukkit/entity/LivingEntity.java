@@ -67,7 +67,7 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      *     sight
      */
     @NotNull
-    public List<Block> getLineOfSight(@Nullable Set<BlockType<?>> transparent, int maxDistance);
+    public List<Block> getLineOfSight(@Nullable Set<BlockType> transparent, int maxDistance);
 
     /**
      * Gets the block that the living entity has targeted.
@@ -83,7 +83,7 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      * @return block that the living entity has targeted
      */
     @NotNull
-    public Block getTargetBlock(@Nullable Set<BlockType<?>> transparent, int maxDistance);
+    public Block getTargetBlock(@Nullable Set<BlockType> transparent, int maxDistance);
 
     /**
      * Gets the last two blocks along the living entity's line of sight.
@@ -99,7 +99,7 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      *     line of sight
      */
     @NotNull
-    public List<Block> getLastTwoTargetBlocks(@Nullable Set<BlockType<?>> transparent, int maxDistance);
+    public List<Block> getLastTwoTargetBlocks(@Nullable Set<BlockType> transparent, int maxDistance);
 
     /**
      * Gets the block that the living entity has targeted.

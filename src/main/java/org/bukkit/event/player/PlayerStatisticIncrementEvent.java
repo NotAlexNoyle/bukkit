@@ -24,9 +24,9 @@ public class PlayerStatisticIncrementEvent extends PlayerEvent implements Cancel
     private final int initialValue;
     private final int newValue;
     private boolean isCancelled = false;
-    private final EntityType<?> entityType;
+    private final EntityType entityType;
     private final ItemType itemType;
-    private final BlockType<?> blockType;
+    private final BlockType blockType;
 
     public PlayerStatisticIncrementEvent(@NotNull Player player, @NotNull Statistic statistic, int initialValue, int newValue) {
         super(player);
@@ -38,7 +38,7 @@ public class PlayerStatisticIncrementEvent extends PlayerEvent implements Cancel
         this.blockType = null;
     }
 
-    public PlayerStatisticIncrementEvent(@NotNull Player player, @NotNull Statistic statistic, int initialValue, int newValue, @NotNull EntityType<?> entityType) {
+    public PlayerStatisticIncrementEvent(@NotNull Player player, @NotNull Statistic statistic, int initialValue, int newValue, @NotNull EntityType entityType) {
         super(player);
         this.statistic = statistic;
         this.initialValue = initialValue;
@@ -77,7 +77,7 @@ public class PlayerStatisticIncrementEvent extends PlayerEvent implements Cancel
         this.blockType = null;
     }
 
-    public PlayerStatisticIncrementEvent(@NotNull Player player, @NotNull Statistic statistic, int initialValue, int newValue, @NotNull BlockType<?> blockType) {
+    public PlayerStatisticIncrementEvent(@NotNull Player player, @NotNull Statistic statistic, int initialValue, int newValue, @NotNull BlockType blockType) {
         super(player);
         this.statistic = statistic;
         this.initialValue = initialValue;
@@ -142,7 +142,7 @@ public class PlayerStatisticIncrementEvent extends PlayerEvent implements Cancel
      * @return the Block Type of the statistic
      */
     @Nullable
-    public BlockType<?> getBlockType() {
+    public BlockType getBlockType() {
         return blockType;
     }
 

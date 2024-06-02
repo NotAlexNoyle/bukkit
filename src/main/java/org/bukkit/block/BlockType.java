@@ -3411,8 +3411,9 @@ public interface BlockType extends Keyed, Translatable {
     @NotNull
     private static <B extends BlockData> BlockType.Typed<B> getBlockType(@NotNull String key) {
         NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
-        BlockType.Typed<?> blockType = Registry.BLOCK.get(namespacedKey).typed();
+        BlockType blockType = Registry.BLOCK.get(namespacedKey);
         Preconditions.checkNotNull(blockType, "No BlockType found for %s. This is a bug.", namespacedKey);
+        // Cast instead of using BlockType#typed, since block type can be a mock during testing and would return null
         return (BlockType.Typed<B>) blockType;
     }
 
@@ -3449,7 +3450,7 @@ public interface BlockType extends Keyed, Translatable {
      *
      * @return the corresponding ItemType
      * @see #hasItemType()
-     * @see BlockData#getPlacementMaterial()
+     * @see BlockData#getPlacementType()
      */
     @NotNull
     ItemType getItemType();

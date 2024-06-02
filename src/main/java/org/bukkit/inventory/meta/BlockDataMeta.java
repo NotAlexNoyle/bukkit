@@ -18,13 +18,29 @@ public interface BlockDataMeta extends ItemMeta {
      * one if one doesn't exist.
      *
      * The state is a copy, it must be set back (or to another item) with
-     * {@link #setBlockData(org.bukkit.block.data.BlockData)}
+     * {@link #setBlockData(BlockData)}
      *
      * @param blockType the block type we wish to get this data in the context of
      * @return the attached data or new data
+     * @see #getBlockData(BlockType.Typed)
      */
     @NotNull
-    BlockData getBlockData(@NotNull BlockType<?> blockType);
+    BlockData getBlockData(@NotNull BlockType blockType);
+
+    /**
+     * Returns the currently attached block data for this item or creates a new
+     * one if one doesn't exist.
+     *
+     * The state is a copy, it must be set back (or to another item) with
+     * {@link #setBlockData(BlockData)}
+     *
+     * @param blockType the block type we wish to get this data in the context of
+     * @param <B> the specific block data type
+     * @return the attached data or new data
+     * @see #getBlockData(BlockType)
+     */
+    @NotNull
+    <B extends BlockData> B getBlockData(@NotNull BlockType.Typed<B> blockType);
 
     /**
      * Attaches a copy of the passed block data to the item.

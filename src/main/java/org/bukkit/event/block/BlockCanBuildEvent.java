@@ -72,7 +72,7 @@ public class BlockCanBuildEvent extends BlockEvent {
      * @return The block type that we are trying to place
      */
     @NotNull
-    public BlockType<?> getType() {
+    public BlockType getType() {
         return blockData.getBlockType();
     }
 

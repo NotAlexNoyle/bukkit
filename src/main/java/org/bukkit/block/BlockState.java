@@ -72,7 +72,7 @@ public interface BlockState extends Metadatable {
      * @return block type
      */
     @NotNull
-    BlockType<?> getType();
+    BlockType getType();
 
     /**
      * Gets the current light level of the block represented by this block state.
@@ -165,7 +165,7 @@ public interface BlockState extends Metadatable {
      *
      * @param type block type to change this block state to
      */
-    void setType(@NotNull BlockType<?> type);
+    void setType(@NotNull BlockType type);
 
     /**
      * Attempts to update the block represented by this state, setting it to

@@ -172,7 +172,7 @@ public interface ItemFactory {
      * @return the item type of this EntityTypes spawn egg or null
      */
     @Nullable
-    ItemType getSpawnEgg(@NotNull EntityType<?> type);
+    ItemType getSpawnEgg(@NotNull EntityType type);
 
     /**
      * Enchants the given item at the provided level.

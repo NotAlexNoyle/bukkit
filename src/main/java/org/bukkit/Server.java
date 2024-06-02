@@ -1683,7 +1683,7 @@ public interface Server extends PluginMessageRecipient {
      * @return new data instance
      */
     @NotNull
-    <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType);
+    <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType);
 
     /**
      * Creates a new {@link BlockData} instance for the specified block type, with
@@ -1695,7 +1695,7 @@ public interface Server extends PluginMessageRecipient {
      * @return new data instance
      */
     @NotNull
-    public <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType, @Nullable Consumer<? super B> consumer);
+    public <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType, @Nullable Consumer<? super B> consumer);
 
     /**
      * Creates a new {@link BlockData} instance with block type and properties
@@ -1724,7 +1724,7 @@ public interface Server extends PluginMessageRecipient {
      */
     @NotNull
     @Contract("null, null -> fail")
-    <B extends BlockData> B createBlockData(@Nullable BlockType<B> blockType, @Nullable String data) throws IllegalArgumentException;
+    <B extends BlockData> B createBlockData(@Nullable BlockType.Typed<B> blockType, @Nullable String data) throws IllegalArgumentException;
 
     /**
      * Gets a tag which has already been defined within the server. Plugins are
@@ -1745,7 +1745,7 @@ public interface Server extends PluginMessageRecipient {
      * @return the tag or null
      */
     @Nullable
-    <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<? super T> clazz);
+    <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<T> clazz);
 
     /**
      * Gets a all tags which have been defined within the server.
@@ -1761,7 +1761,7 @@ public interface Server extends PluginMessageRecipient {
      * @return all defined tags
      */
     @NotNull
-    <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<? super T> clazz);
+    <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<T> clazz);
 
     /**
      * Gets the specified {@link LootTable}.
@@ -1816,7 +1816,7 @@ public interface Server extends PluginMessageRecipient {
      * @return the corresponding registry or null if not present
      */
     @Nullable
-    <T extends Keyed> Registry<T> getRegistry(@NotNull Class<? super T> tClass);
+    <T extends Keyed> Registry<T> getRegistry(@NotNull Class<T> tClass);
 
     /**
      * @return the unsafe values instance

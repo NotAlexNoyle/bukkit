@@ -26,7 +26,7 @@ public interface BlockData extends Cloneable {
      * @return the block type
      */
     @NotNull
-    BlockType<?> getBlockType();
+    BlockType getBlockType();
 
     /**
      * Gets a string, which when passed into a method such as
@@ -217,13 +217,13 @@ public interface BlockData extends Cloneable {
     /**
      * Gets the ItemType that a player would use to place this block.
      * <p>
-     * For most blocks this is the same as {@link BlockType#asItemType()} but some blocks
+     * For most blocks this is the same as {@link BlockType#getItemType()} but some blocks
      * have different item types used to place them.
      *
      * For example:
      * <pre>
-     * {@link ItemType#REDSTONE_WIRE} -> {@link BlockType#REDSTONE}
-     * {@link ItemType#CARROTS} -> {@link BlockType#CARROT}
+     * {@link BlockType#REDSTONE_WIRE} -> {@link ItemType#REDSTONE}
+     * {@link BlockType#CARROTS} -> {@link ItemType#CARROT}
      * </pre>
      * @return placement item type
      */

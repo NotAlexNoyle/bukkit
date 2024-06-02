@@ -50,7 +50,7 @@ public class EntityChangeBlockEvent extends EntityEvent implements Cancellable {
      * @return the block type that the block is changing into
      */
     @NotNull
-    public BlockType<?> getTo() {
+    public BlockType getTo() {
         return to.getBlockType();
     }
 

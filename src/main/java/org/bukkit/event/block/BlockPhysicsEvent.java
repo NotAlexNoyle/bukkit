@@ -60,7 +60,7 @@ public class BlockPhysicsEvent extends BlockEvent implements Cancellable {
      * @return Changed block's type
      */
     @NotNull
-    public BlockType<?> getChangedType() {
+    public BlockType getChangedType() {
         return changed.getBlockType();
     }
 

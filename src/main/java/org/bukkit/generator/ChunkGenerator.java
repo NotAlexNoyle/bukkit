@@ -645,7 +645,7 @@ public abstract class ChunkGenerator {
          * @param z the z location in the chunk from 0-15 inclusive
          * @param blockType the type to set the block to
          */
-        public void setBlock(int x, int y, int z, @NotNull BlockType<?> blockType);
+        public void setBlock(int x, int y, int z, @NotNull BlockType blockType);
 
         /**
          * Set the block at x,y,z in the chunk data to material.
@@ -685,7 +685,7 @@ public abstract class ChunkGenerator {
          * @param zMax maximum z location (exclusive) in the chunk to set
          * @param blockType the type to set the blocks to
          */
-        public void setRegion(int xMin, int yMin, int zMin, int xMax, int yMax, int zMax, @NotNull BlockType<?> blockType);
+        public void setRegion(int xMin, int yMin, int zMin, int xMax, int yMax, int zMax, @NotNull BlockType blockType);
 
         /**
          * Set a region of this chunk from xMin, yMin, zMin (inclusive)
@@ -730,7 +730,7 @@ public abstract class ChunkGenerator {
          * @return the type of the block or BlockType.AIR if x, y or z are outside the chunk's bounds
          */
         @NotNull
-        public BlockType<?> getType(int x, int y, int z);
+        public BlockType getType(int x, int y, int z);
 
         /**
          * Get the type and data of the block at x, y, z.

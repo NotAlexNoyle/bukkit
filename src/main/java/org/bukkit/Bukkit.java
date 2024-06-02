@@ -1979,7 +1979,7 @@ public final class Bukkit {
      * @return new data instance
      */
     @NotNull
-    public static <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType) {
+    public static <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType) {
         return server.createBlockData(blockType);
     }
 
@@ -1993,7 +1993,7 @@ public final class Bukkit {
      * @return new data instance
      */
     @NotNull
-    public static <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType, @Nullable Consumer<? super B> consumer) {
+    public static <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType, @Nullable Consumer<? super B> consumer) {
         return server.createBlockData(blockType, consumer);
     }
 
@@ -2023,7 +2023,7 @@ public final class Bukkit {
      */
     @NotNull
     @Contract("null, null -> fail")
-    public static <B extends BlockData> B createBlockData(@Nullable BlockType<B> blockType, @Nullable String data) throws IllegalArgumentException {
+    public static <B extends BlockData> B createBlockData(@Nullable BlockType.Typed<B> blockType, @Nullable String data) throws IllegalArgumentException {
         return server.createBlockData(blockType, data);
     }
 
@@ -2046,7 +2046,7 @@ public final class Bukkit {
      * @return the tag or null
      */
     @Nullable
-    public static <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<? super T> clazz) {
+    public static <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<T> clazz) {
         return server.getTag(registry, tag, clazz);
     }
 
@@ -2064,7 +2064,7 @@ public final class Bukkit {
      * @return all defined tags
      */
     @NotNull
-    public static <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<? super T> clazz) {
+    public static <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<T> clazz) {
         return server.getTags(registry, clazz);
     }
 
@@ -2127,7 +2127,7 @@ public final class Bukkit {
      * @return the corresponding registry or null if not present
      */
     @Nullable
-    public static <T extends Keyed> Registry<T> getRegistry(@NotNull Class<? super T> tClass) {
+    public static <T extends Keyed> Registry<T> getRegistry(@NotNull Class<T> tClass) {
         return server.getRegistry(tClass);
     }
 

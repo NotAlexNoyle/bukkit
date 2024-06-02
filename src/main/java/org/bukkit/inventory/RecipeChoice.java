@@ -195,7 +195,7 @@ public interface RecipeChoice extends Predicate<ItemStack>, Cloneable {
         @Override
         public boolean test(@NotNull ItemStack t) {
             for (Material match : choices) {
-                if (t.getType() == match) {
+                if (t.getType().asMaterial() == match) {
                     return true;
                 }
             }
@@ -206,7 +206,7 @@ public interface RecipeChoice extends Predicate<ItemStack>, Cloneable {
         @NotNull
         @Override
         public ItemStack getItemStack() {
-            ItemStack stack = new ItemStack(choices.get(0));
+            ItemStack stack = ItemStack.of(choices.get(0).asItemType());
 
             // For compat
             if (choices.size() > 1) {
@@ -287,7 +287,7 @@ public interface RecipeChoice extends Predicate<ItemStack>, Cloneable {
             Preconditions.checkArgument(!choices.isEmpty(), "Must have at least one choice");
             for (ItemStack choice : choices) {
                 Preconditions.checkArgument(choice != null, "Cannot have null choice");
-                Preconditions.checkArgument(!choice.getType().isAir(), "Cannot have empty/air choice");
+                Preconditions.checkArgument(choice.getType() != ItemType.AIR, "Cannot have empty/air choice");
             }
 
             this.choices = new ArrayList<>(choices);

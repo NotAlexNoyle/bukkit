@@ -38,12 +38,26 @@ public final class TestServer {
         when(instance.getBukkitVersion()).thenReturn("BukkitVersion_" + TestServer.class.getPackage().getImplementationVersion());
 
         Map<Class<? extends Keyed>, Registry<?>> registers = new HashMap<>();
-        when(instance.getRegistry(any())).then(invocationOnMock -> registers.computeIfAbsent(invocationOnMock.getArgument(0), aClass -> new Registry<Keyed>() {
+        when(instance.getRegistry(any())).then(invocationOnMock -> registers.computeIfAbsent(invocationOnMock.getArgument(0), aClass -> new Registry<>() {
             private final Map<NamespacedKey, Keyed> cache = new HashMap<>();
+            private Class<? extends Keyed> theClass;
 
             @Override
             public Keyed get(NamespacedKey key) {
-                return cache.computeIfAbsent(key, key2 -> mock(aClass, withSettings().stubOnly()));
+                if (theClass == null) {
+                    // Some registries have extra Typed classes such as BlockType and ItemType.
+                    // To avoid class cast exceptions during init mock the Typed class.
+                    // This is an over generalization, since not all items need to be Typed,
+                    // but since this is only so that the registries init correctly it should be fine.
+                    // Making this more precise is something for the future when it is actually required.
+                    try {
+                        theClass = Class.forName(aClass.getName() + "$Typed", false, TestServer.class.getClassLoader()).asSubclass(aClass);
+                    } catch (ClassNotFoundException | ClassCastException e) {
+                        theClass = aClass;
+                    }
+                }
+
+                return cache.computeIfAbsent(key, key2 -> mock(theClass, withSettings().stubOnly()));
             }
 
             @NotNull

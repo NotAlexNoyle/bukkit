@@ -4790,7 +4790,7 @@ public enum Material implements Keyed, Translatable {
      */
     @NotNull
     public BlockData createBlockData() {
-        return Bukkit.createBlockData(asBlockType());
+        return Bukkit.createBlockData(asBlockType().typed());
     }
 
     /**
@@ -4802,7 +4802,7 @@ public enum Material implements Keyed, Translatable {
      */
     @NotNull
     public BlockData createBlockData(@Nullable Consumer<? super BlockData> consumer) {
-        return Bukkit.createBlockData((BlockType<BlockData>) asBlockType(), consumer);
+        return Bukkit.createBlockData(asBlockType().typed(), consumer);
     }
 
     /**
@@ -4816,7 +4816,7 @@ public enum Material implements Keyed, Translatable {
      */
     @NotNull
     public BlockData createBlockData(@Nullable String data) throws IllegalArgumentException {
-        return Bukkit.createBlockData(asBlockType(), data);
+        return Bukkit.createBlockData(asBlockType().typed(), data);
     }
 
     /**
@@ -5535,7 +5535,7 @@ public enum Material implements Keyed, Translatable {
     public ItemType asItemType() {
         Material material = this;
         if (isLegacy()) {
-            material = Bukkit.getUnsafe().fromLegacy(this);
+            material = Bukkit.getUnsafe().fromLegacy(new MaterialData(this), true);
         }
         return Registry.ITEM.get(material.key);
     }
@@ -5551,7 +5551,7 @@ public enum Material implements Keyed, Translatable {
     public BlockType asBlockType() {
         Material material = this;
         if (isLegacy()) {
-            material = Bukkit.getUnsafe().fromLegacy(this);
+            material = Bukkit.getUnsafe().fromLegacy(new MaterialData(this), false);
         }
         return Registry.BLOCK.get(material.key);
     }
