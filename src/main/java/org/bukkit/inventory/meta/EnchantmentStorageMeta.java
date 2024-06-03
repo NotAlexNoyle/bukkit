@@ -2,11 +2,12 @@ package org.bukkit.inventory.meta;
 
 import java.util.Map;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.ItemType;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * EnchantmentMeta is specific to items that can <i>store</i> enchantments, as
- * opposed to being enchanted. {@link org.bukkit.inventory.ItemType#ENCHANTED_BOOK} is an example
+ * opposed to being enchanted. {@link ItemType#ENCHANTED_BOOK} is an example
  * of an item with enchantment storage.
  */
 public interface EnchantmentStorageMeta extends ItemMeta {

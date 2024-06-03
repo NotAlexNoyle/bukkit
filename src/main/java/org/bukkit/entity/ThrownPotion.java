@@ -2,6 +2,7 @@ package org.bukkit.entity;
 
 import java.util.Collection;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 
@@ -33,8 +34,8 @@ public interface ThrownPotion extends ThrowableProjectile {
     /**
      * Set the ItemStack for this thrown potion.
      * <p>
-     * The ItemStack must be of type {@link org.bukkit.inventory.ItemType#SPLASH_POTION}
-     * or {@link org.bukkit.inventory.ItemType#LINGERING_POTION}, otherwise an exception
+     * The ItemStack must be of type {@link ItemType#SPLASH_POTION}
+     * or {@link ItemType#LINGERING_POTION}, otherwise an exception
      * is thrown.
      *
      * @param item New ItemStack

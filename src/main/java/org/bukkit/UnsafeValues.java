@@ -95,6 +95,8 @@ public interface UnsafeValues {
 
     String getTranslationKey(EntityType entityType);
 
+    String getTranslationKey(Attribute attribute);
+
     String getTranslationKey(ItemStack itemStack);
 
     @Nullable

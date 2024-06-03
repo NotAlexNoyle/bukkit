@@ -6,6 +6,7 @@ import com.google.common.collect.ImmutableMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.map.MapCursor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -58,7 +59,7 @@ public final class StructureType implements Keyed {
      * Strongholds are underground structures that consist of many rooms,
      * libraries, and an end portal room.
      * <br>
-     * They can be found using an {@link org.bukkit.inventory.ItemType#ENDER_EYE}.
+     * They can be found using an {@link ItemType#ENDER_EYE}.
      */
     public static final StructureType STRONGHOLD = register(new StructureType("stronghold", MapCursor.Type.MANSION));
 

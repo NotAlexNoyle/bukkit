@@ -5,6 +5,7 @@ import org.bukkit.entity.Fish;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -34,7 +35,7 @@ public class PlayerBucketFishEvent extends PlayerBucketEntityEvent {
     /**
      * Gets the bucket used.
      *
-     * This refers to the bucket clicked with, ie {@link org.bukkit.inventory.ItemType#WATER_BUCKET}.
+     * This refers to the bucket clicked with, ie {@link ItemType#WATER_BUCKET}.
      *
      * @return The used bucket
      * @deprecated Use {@link #getOriginalBucket()}
@@ -49,7 +50,7 @@ public class PlayerBucketFishEvent extends PlayerBucketEntityEvent {
      * Gets the bucket that the fish will be put into.
      *
      * This refers to the bucket with the fish, ie
-     * {@link org.bukkit.inventory.ItemType#PUFFERFISH_BUCKET}.
+     * {@link ItemType#PUFFERFISH_BUCKET}.
      *
      * @return The bucket that the fish will be put into
      * @deprecated Use {@link #getEntityBucket()}
