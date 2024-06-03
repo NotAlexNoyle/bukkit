@@ -2,6 +2,7 @@ package org.bukkit;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.util.OldEnum;
 import org.jetbrains.annotations.NotNull;
 
@@ -194,7 +195,7 @@ public abstract class Statistic extends OldEnum<Statistic> implements Keyed {
     @NotNull
     @Deprecated
     public static Statistic valueOf(@NotNull String name) {
-        Statistic statistic = Registry.STATISTIC.get(NamespacedKey.fromString(name.toLowerCase()));
+        Statistic statistic = Registry.STATISTIC.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(statistic != null, "No Statistic found with the name %s", name);
         return statistic;
     }

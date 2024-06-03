@@ -2,6 +2,7 @@ package org.bukkit.block;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
@@ -106,7 +107,7 @@ public abstract class Biome extends OldEnum<Biome> implements Keyed {
     @NotNull
     @Deprecated
     public static Biome valueOf(@NotNull String name) {
-        Biome biome = Registry.BIOME.get(NamespacedKey.fromString(name.toLowerCase()));
+        Biome biome = Registry.BIOME.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(biome != null, "No Biome found with the name %s", name);
         return biome;
     }

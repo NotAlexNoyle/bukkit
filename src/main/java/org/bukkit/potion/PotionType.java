@@ -3,6 +3,7 @@ package org.bukkit.potion;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import java.util.List;
+import java.util.Locale;
 import org.bukkit.Keyed;
 import org.bukkit.MinecraftExperimental;
 import org.bukkit.MinecraftExperimental.Requires;
@@ -143,7 +144,7 @@ public abstract class PotionType extends OldEnum<PotionType> implements Keyed {
     @NotNull
     @Deprecated
     public static PotionType valueOf(@NotNull String name) {
-        PotionType potionType = Registry.POTION.get(NamespacedKey.fromString(name.toLowerCase()));
+        PotionType potionType = Registry.POTION.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(potionType != null, "No potion type found with the name %s", name);
         return potionType;
     }

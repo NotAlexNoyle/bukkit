@@ -2,6 +2,7 @@ package org.bukkit.attribute;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
@@ -119,7 +120,7 @@ public abstract class Attribute extends OldEnum<Attribute> implements Keyed, Tra
     @NotNull
     @Deprecated
     public static Attribute valueOf(@NotNull String name) {
-        Attribute attribute = Registry.ATTRIBUTE.get(NamespacedKey.fromString(name.toLowerCase()));
+        Attribute attribute = Registry.ATTRIBUTE.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         if (attribute != null) {
             return attribute;
         }
