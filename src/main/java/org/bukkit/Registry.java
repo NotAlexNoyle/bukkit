@@ -255,23 +255,23 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
      *
      * @see MemoryKey
      */
-    Registry<MemoryKey<?>> MEMORY_MODULE_TYPE = new Registry<>() {
+    Registry<MemoryKey> MEMORY_MODULE_TYPE = new Registry<MemoryKey>() {
 
         @NotNull
         @Override
-        public Iterator<MemoryKey<?>> iterator() {
+        public Iterator iterator() {
             return MemoryKey.values().iterator();
         }
 
         @Nullable
         @Override
-        public MemoryKey<?> get(@NotNull NamespacedKey key) {
+        public MemoryKey get(@NotNull NamespacedKey key) {
             return MemoryKey.getByKey(key);
         }
 
         @NotNull
         @Override
-        public Stream<MemoryKey<?>> stream() {
+        public Stream<MemoryKey> stream() {
             return StreamSupport.stream(spliterator(), false);
         }
     };
