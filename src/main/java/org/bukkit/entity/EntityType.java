@@ -4,6 +4,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Location;
@@ -417,7 +418,7 @@ public abstract class EntityType extends OldEnum<EntityType> implements Keyed, T
         if (name == null) {
             return null;
         }
-        return Registry.ENTITY_TYPE.get(NamespacedKey.fromString(name.toLowerCase(java.util.Locale.ENGLISH)));
+        return Registry.ENTITY_TYPE.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
     }
 
     /**
@@ -444,7 +445,7 @@ public abstract class EntityType extends OldEnum<EntityType> implements Keyed, T
     @NotNull
     @Deprecated
     public static EntityType valueOf(@NotNull String name) {
-        EntityType entityType = Registry.ENTITY_TYPE.get(NamespacedKey.fromString(name.toLowerCase()));
+        EntityType entityType = Registry.ENTITY_TYPE.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(entityType != null, "No EntityType found with the name %s", name);
         return entityType;
     }

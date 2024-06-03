@@ -3409,12 +3409,12 @@ public interface BlockType extends Keyed, Translatable {
     //</editor-fold>
 
     @NotNull
-    private static <B extends BlockData> BlockType.Typed<B> getBlockType(@NotNull String key) {
+    private static <B extends BlockType> B getBlockType(@NotNull String key) {
         NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
         BlockType blockType = Registry.BLOCK.get(namespacedKey);
         Preconditions.checkNotNull(blockType, "No BlockType found for %s. This is a bug.", namespacedKey);
         // Cast instead of using BlockType#typed, since block type can be a mock during testing and would return null
-        return (BlockType.Typed<B>) blockType;
+        return (B) blockType;
     }
 
     /**

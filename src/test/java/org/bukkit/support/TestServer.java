@@ -3,6 +3,7 @@ package org.bukkit.support;
 import static org.mockito.Mockito.*;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
@@ -40,21 +41,17 @@ public final class TestServer {
         Map<Class<? extends Keyed>, Registry<?>> registers = new HashMap<>();
         when(instance.getRegistry(any())).then(invocationOnMock -> registers.computeIfAbsent(invocationOnMock.getArgument(0), aClass -> new Registry<>() {
             private final Map<NamespacedKey, Keyed> cache = new HashMap<>();
-            private Class<? extends Keyed> theClass;
 
             @Override
             public Keyed get(NamespacedKey key) {
-                if (theClass == null) {
-                    // Some registries have extra Typed classes such as BlockType and ItemType.
-                    // To avoid class cast exceptions during init mock the Typed class.
-                    // This is an over generalization, since not all items need to be Typed,
-                    // but since this is only so that the registries init correctly it should be fine.
-                    // Making this more precise is something for the future when it is actually required.
-                    try {
-                        theClass = Class.forName(aClass.getName() + "$Typed", false, TestServer.class.getClassLoader()).asSubclass(aClass);
-                    } catch (ClassNotFoundException | ClassCastException e) {
-                        theClass = aClass;
-                    }
+                Class<? extends Keyed> theClass;
+                // Some registries have extra Typed classes such as BlockType and ItemType.
+                // To avoid class cast exceptions during init mock the Typed class.
+                // To get the correct class, we just use the field type.
+                try {
+                    theClass = (Class<? extends Keyed>) aClass.getField(key.getKey().toUpperCase(Locale.ROOT).replace('.', '_')).getType();
+                } catch (ClassCastException | NoSuchFieldException e) {
+                    throw new RuntimeException(e);
                 }
 
                 return cache.computeIfAbsent(key, key2 -> mock(theClass, withSettings().stubOnly()));
