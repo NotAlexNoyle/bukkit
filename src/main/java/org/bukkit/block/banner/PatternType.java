@@ -3,6 +3,7 @@ package org.bukkit.block.banner;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import org.bukkit.Keyed;
 import org.bukkit.MinecraftExperimental;
@@ -113,6 +114,19 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
         }
 
         return null;
+    }
+
+    /**
+     * @param name of the patternType.
+     * @return the patternType with the given name.
+     * @deprecated only for backwards compatibility, use {@link Registry#get(NamespacedKey)} instead.
+     */
+    @NotNull
+    @Deprecated
+    public static PatternType valueOf(@NotNull String name) {
+        PatternType patternType = Registry.BANNER_PATTERN.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
+        Preconditions.checkArgument(patternType != null, "No PatternType found with the name %s", name);
+        return patternType;
     }
 
     /**
