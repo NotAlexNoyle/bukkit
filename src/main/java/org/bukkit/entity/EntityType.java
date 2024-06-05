@@ -38,7 +38,7 @@ public abstract class EntityType implements OldEnum<EntityType>, Keyed, Translat
      *
      * @param <E> the generic data type of the entity that represents the entity type.
      */
-    public abstract static class Typed<E> extends EntityType {
+    public abstract static class Typed<E extends Entity> extends EntityType {
 
         /**
          * Gets the Entity class of this EntityType
@@ -373,7 +373,7 @@ public abstract class EntityType implements OldEnum<EntityType>, Keyed, Translat
     public abstract boolean isAlive();
 
     @Nullable
-    public abstract Class<?> getEntityClass();
+    public abstract Class<? extends Entity> getEntityClass();
 
     /**
      * Gets if this EntityType is enabled by feature in a world.
