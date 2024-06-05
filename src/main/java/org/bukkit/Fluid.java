@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Represents a fluid type.
  */
-public abstract class Fluid extends OldEnum<Fluid> implements Keyed {
+public abstract class Fluid implements OldEnum<Fluid>, Keyed {
 
     /**
      * Empty.

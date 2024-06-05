@@ -16,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
  * Depending on the server there might be additional biomes present (for example biomes created by data packs),
  * which you can get via {@link Registry#BIOME}.
  */
-public abstract class Biome extends OldEnum<Biome> implements Keyed {
+public abstract class Biome implements OldEnum<Biome>, Keyed {
 
     public static final Biome OCEAN = getBiome("ocean");
     public static final Biome PLAINS = getBiome("plains");

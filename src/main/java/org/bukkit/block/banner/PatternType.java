@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class PatternType extends OldEnum<PatternType> implements Keyed {
+public abstract class PatternType implements OldEnum<PatternType>, Keyed {
     public static final PatternType BASE = getPatternType("base");
     public static final PatternType SQUARE_BOTTOM_LEFT = getPatternType("square_bottom_left");
     public static final PatternType SQUARE_BOTTOM_RIGHT = getPatternType("square_bottom_right");

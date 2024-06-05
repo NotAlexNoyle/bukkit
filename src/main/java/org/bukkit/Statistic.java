@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Represents a countable statistic, which is tracked by the server.
  */
-public abstract class Statistic extends OldEnum<Statistic> implements Keyed {
+public abstract class Statistic implements OldEnum<Statistic>, Keyed {
 
     public static final Statistic DAMAGE_DEALT = getStatistic("damage_dealt");
     public static final Statistic DAMAGE_TAKEN = getStatistic("damage_taken");

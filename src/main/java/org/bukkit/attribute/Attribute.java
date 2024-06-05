@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Types of attributes which may be present on an {@link Attributable}.
  */
-public abstract class Attribute extends OldEnum<Attribute> implements Keyed, Translatable {
+public abstract class Attribute implements OldEnum<Attribute>, Keyed, Translatable {
 
     /**
      * Maximum health of an Entity.

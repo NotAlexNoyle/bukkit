@@ -48,7 +48,7 @@ public interface Cat extends Tameable, Sittable {
     /**
      * Represents the various different cat types there are.
      */
-    abstract class Type extends OldEnum<Type> implements Keyed {
+    abstract class Type implements OldEnum<Type>, Keyed {
         public static final Type TABBY = getType("tabby");
         public static final Type BLACK = getType("black");
         public static final Type RED = getType("red");

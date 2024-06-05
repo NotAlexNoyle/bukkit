@@ -122,7 +122,7 @@ public interface Villager extends AbstractVillager {
      * Represents Villager type, usually corresponding to what biome they spawn
      * in.
      */
-    public abstract class Type extends OldEnum<Type> implements Keyed {
+    public abstract class Type implements OldEnum<Type>, Keyed {
 
         public static final Type DESERT = getType("desert");
         public static final Type JUNGLE = getType("jungle");
@@ -168,7 +168,7 @@ public interface Villager extends AbstractVillager {
      * Represents the various different Villager professions there may be.
      * Villagers have different trading options depending on their profession,
      */
-    public abstract class Profession extends OldEnum<Profession> implements Keyed {
+    public abstract class Profession implements OldEnum<Profession>, Keyed {
         public static final Profession NONE = getProfession("none");
         /**
          * Armorer profession. Wears a black apron. Armorers primarily trade for

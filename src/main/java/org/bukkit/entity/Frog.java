@@ -48,7 +48,7 @@ public interface Frog extends Animals {
     /**
      * Represents the variant of a frog - ie its color.
      */
-    abstract class Variant extends OldEnum<Variant> implements Keyed {
+    abstract class Variant implements OldEnum<Variant>, Keyed {
 
         /**
          * Temperate (brown-orange) frog.

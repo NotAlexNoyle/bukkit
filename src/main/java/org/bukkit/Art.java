@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
  * Represents the art on a painting.
  * Listed Arts are present at the default server.
  */
-public abstract class Art extends OldEnum<Art> implements Keyed {
+public abstract class Art implements OldEnum<Art>, Keyed {
     @Deprecated
     private static final Map<Integer, Art> BY_ID = Maps.newHashMap();
 

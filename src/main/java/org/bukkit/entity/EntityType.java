@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class EntityType extends OldEnum<EntityType> implements Keyed, Translatable {
+public abstract class EntityType implements OldEnum<EntityType>, Keyed, Translatable {
     private static final BiMap<Short, EntityType> ID_MAP = HashBiMap.create();
 
     /**

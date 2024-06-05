@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
  * This class reflects and matches each potion state that can be obtained from
  * the Creative mode inventory
  */
-public abstract class PotionType extends OldEnum<PotionType> implements Keyed {
+public abstract class PotionType implements OldEnum<PotionType>, Keyed {
     public static final PotionType EMPTY = getPotionType("empty");
     public static final PotionType WATER = getPotionType("water");
     public static final PotionType MUNDANE = getPotionType("mundane");
