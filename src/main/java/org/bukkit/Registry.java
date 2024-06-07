@@ -299,7 +299,7 @@ public interface Registry<T extends Keyed> extends Iterable<T> {
      * @see MapCursor.Type
      */
     @ApiStatus.Internal
-    Registry<MapCursor.Type> MAP_DECORATION_TYPE = new SimpleRegistry<>(MapCursor.Type.class);
+    Registry<MapCursor.Type> MAP_DECORATION_TYPE = Objects.requireNonNull(Bukkit.getRegistry(MapCursor.Type.class), "No registry present for Map Type. This is a bug.");
     /**
      * Game events.
      *
