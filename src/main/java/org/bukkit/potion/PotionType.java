@@ -18,7 +18,6 @@ import org.jetbrains.annotations.Nullable;
  * the Creative mode inventory
  */
 public abstract class PotionType implements OldEnum<PotionType>, Keyed {
-    public static final PotionType EMPTY = getPotionType("empty");
     public static final PotionType WATER = getPotionType("water");
     public static final PotionType MUNDANE = getPotionType("mundane");
     public static final PotionType THICK = getPotionType("thick");

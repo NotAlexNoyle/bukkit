@@ -47,7 +47,6 @@ public interface Particle extends OldEnum<Particle>, Keyed {
      * Uses {@link Color} as DataType
      */
     Particle.Typed<Color> ENTITY_EFFECT = getParticle("entity_effect");
-    Particle AMBIENT_ENTITY_EFFECT = getParticle("ambient_entity_effect");
     Particle WITCH = getParticle("witch");
     Particle DRIPPING_WATER = getParticle("dripping_water");
     Particle DRIPPING_LAVA = getParticle("dripping_lava");
