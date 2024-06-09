@@ -6,6 +6,7 @@ import com.google.common.collect.ImmutableMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.map.MapCursor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -58,7 +59,7 @@ public final class StructureType implements Keyed {
      * Strongholds are underground structures that consist of many rooms,
      * libraries, and an end portal room.
      * <br>
-     * They can be found using an {@link org.bukkit.inventory.ItemType#ENDER_EYE}.
+     * They can be found using an {@link ItemType#ENDER_EYE}.
      */
     public static final StructureType STRONGHOLD = register(new StructureType("stronghold", MapCursor.Type.MANSION));
 
@@ -78,7 +79,7 @@ public final class StructureType implements Keyed {
      * They come in my different variations. The cold variants consist primarily
      * of stone brick, and the warm variants consist of sandstone.
      */
-    public static final StructureType OCEAN_RUIN = register(new StructureType("ocean_ruin", MapCursor.Type.TEMPLE));
+    public static final StructureType OCEAN_RUIN = register(new StructureType("ocean_ruin", MapCursor.Type.MONUMENT));
 
     /**
      * Desert pyramids (also known as desert temples) are found in deserts.
@@ -107,7 +108,7 @@ public final class StructureType implements Keyed {
      * lanterns. They are the only place guardians and elder guardians spawn
      * naturally.
      */
-    public static final StructureType OCEAN_MONUMENT = register(new StructureType("monument", MapCursor.Type.TEMPLE));
+    public static final StructureType OCEAN_MONUMENT = register(new StructureType("monument", MapCursor.Type.MONUMENT));
 
     /**
      * End Cities are tall castle-like structures that generate in the outer

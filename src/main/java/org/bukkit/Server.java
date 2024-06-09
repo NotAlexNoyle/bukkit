@@ -28,6 +28,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityFactory;
+import org.bukkit.entity.EntitySnapshot;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.SpawnCategory;
 import org.bukkit.event.inventory.InventoryType;
@@ -39,12 +41,14 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemCraftResult;
 import org.bukkit.inventory.ItemFactory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.Merchant;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.loot.LootTable;
 import org.bukkit.map.MapView;
 import org.bukkit.packs.DataPackManager;
+import org.bukkit.packs.ResourcePack;
 import org.bukkit.permissions.Permissible;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.ServicesManager;
@@ -217,6 +221,13 @@ public interface Server extends PluginMessageRecipient {
     public boolean getAllowNether();
 
     /**
+     * Gets whether the server is logging the IP addresses of players.
+     *
+     * @return whether the server is logging the IP addresses of players
+     */
+    public boolean isLoggingIPs();
+
+    /**
      * Gets a list of packs to be enabled.
      *
      * @return a list of packs names
@@ -247,6 +258,14 @@ public interface Server extends PluginMessageRecipient {
      */
     @NotNull
     public ServerTickManager getServerTickManager();
+
+    /**
+     * Gets the resource pack configured to be sent to clients by the server.
+     *
+     * @return the resource pack
+     */
+    @Nullable
+    public ResourcePack getServerResourcePack();
 
     /**
      * Gets the server resource pack uri, or empty string if not specified.
@@ -840,7 +859,7 @@ public interface Server extends PluginMessageRecipient {
      * @param world The world the crafting takes place in.
      * @param player The player to imitate the crafting event on.
      * @return the {@link ItemStack} resulting from the given crafting matrix, if no recipe is found
-     * an ItemStack of {@link org.bukkit.inventory.ItemType#AIR} is returned.
+     * an ItemStack of {@link ItemType#AIR} is returned.
      */
     @NotNull
     public ItemStack craftItem(@NotNull ItemStack[] craftingMatrix, @NotNull World world, @NotNull Player player);
@@ -861,7 +880,7 @@ public interface Server extends PluginMessageRecipient {
      *                       Must not contain more than 9 items.
      * @param world The world the crafting takes place in.
      * @return the {@link ItemStack} resulting from the given crafting matrix, if no recipe is found
-     * an ItemStack of {@link Material#AIR} is returned.
+     * an ItemStack of {@link ItemType#AIR} is returned.
      */
     @NotNull
     public ItemStack craftItem(@NotNull ItemStack[] craftingMatrix, @NotNull World world);
@@ -982,6 +1001,14 @@ public interface Server extends PluginMessageRecipient {
      * @return true if only Mojang-signed players can join, false otherwise
      */
     public boolean isEnforcingSecureProfiles();
+
+    /**
+     * Gets whether this server is allowing connections transferred from other
+     * servers.
+     *
+     * @return true if the server accepts transfers, false otherwise
+     */
+    public boolean isAcceptingTransfers();
 
     /**
      * Gets whether the Server hide online players in server status.
@@ -1439,6 +1466,15 @@ public interface Server extends PluginMessageRecipient {
     ItemFactory getItemFactory();
 
     /**
+     * Gets the instance of the entity factory (for {@link EntitySnapshot}).
+     *
+     * @return the entity factory
+     * @see EntityFactory
+     */
+    @NotNull
+    EntityFactory getEntityFactory();
+
+    /**
      * Gets the instance of the scoreboard manager.
      * <p>
      * This will only exist after the first world has loaded.
@@ -1648,7 +1684,7 @@ public interface Server extends PluginMessageRecipient {
      * @return new data instance
      */
     @NotNull
-    <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType);
+    <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType);
 
     /**
      * Creates a new {@link BlockData} instance for the specified block type, with
@@ -1660,7 +1696,7 @@ public interface Server extends PluginMessageRecipient {
      * @return new data instance
      */
     @NotNull
-    public <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType, @Nullable Consumer<? super B> consumer);
+    public <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType, @Nullable Consumer<? super B> consumer);
 
     /**
      * Creates a new {@link BlockData} instance with block type and properties
@@ -1689,7 +1725,7 @@ public interface Server extends PluginMessageRecipient {
      */
     @NotNull
     @Contract("null, null -> fail")
-    <B extends BlockData> B createBlockData(@Nullable BlockType<B> blockType, @Nullable String data) throws IllegalArgumentException;
+    <B extends BlockData> B createBlockData(@Nullable BlockType.Typed<B> blockType, @Nullable String data) throws IllegalArgumentException;
 
     /**
      * Gets a tag which has already been defined within the server. Plugins are
@@ -1710,7 +1746,7 @@ public interface Server extends PluginMessageRecipient {
      * @return the tag or null
      */
     @Nullable
-    <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<? super T> clazz);
+    <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<T> clazz);
 
     /**
      * Gets a all tags which have been defined within the server.
@@ -1726,7 +1762,7 @@ public interface Server extends PluginMessageRecipient {
      * @return all defined tags
      */
     @NotNull
-    <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<? super T> clazz);
+    <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<T> clazz);
 
     /**
      * Gets the specified {@link LootTable}.
@@ -1781,7 +1817,7 @@ public interface Server extends PluginMessageRecipient {
      * @return the corresponding registry or null if not present
      */
     @Nullable
-    <T extends Keyed> Registry<T> getRegistry(@NotNull Class<? super T> tClass);
+    <T extends Keyed> Registry<T> getRegistry(@NotNull Class<T> tClass);
 
     /**
      * @return the unsafe values instance

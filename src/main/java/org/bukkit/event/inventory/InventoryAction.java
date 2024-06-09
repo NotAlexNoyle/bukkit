@@ -1,5 +1,7 @@
 package org.bukkit.event.inventory;
 
+import org.bukkit.inventory.ItemType;
+
 /**
  * An estimation of what the result will be.
  */
@@ -84,7 +86,7 @@ public enum InventoryAction {
     CLONE_STACK,
     /**
      * The inventory is searched for the same item type, and they are put on
-     * the cursor up to {@link org.bukkit.inventory.ItemType#getMaxStackSize()}.
+     * the cursor up to {@link ItemType#getMaxStackSize()}.
      */
     COLLECT_TO_CURSOR,
     /**

@@ -2,13 +2,14 @@ package org.bukkit;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.util.OldEnum;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Represents a fluid type.
  */
-public abstract class Fluid extends OldEnum<Fluid> implements Keyed {
+public abstract class Fluid implements OldEnum<Fluid>, Keyed {
 
     /**
      * Empty.
@@ -47,7 +48,7 @@ public abstract class Fluid extends OldEnum<Fluid> implements Keyed {
     @NotNull
     @Deprecated
     public static Fluid valueOf(@NotNull String name) {
-        Fluid fluid = Registry.FLUID.get(NamespacedKey.fromString(name.toLowerCase()));
+        Fluid fluid = Registry.FLUID.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(fluid != null, "No Fluid found with the name %s", name);
         return fluid;
     }

@@ -3,6 +3,7 @@ package org.bukkit;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import java.util.Locale;
 import java.util.Map;
 import org.bukkit.util.OldEnum;
 import org.jetbrains.annotations.NotNull;
@@ -12,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
  * Represents the art on a painting.
  * Listed Arts are present at the default server.
  */
-public abstract class Art extends OldEnum<Art> implements Keyed {
+public abstract class Art implements OldEnum<Art>, Keyed {
     @Deprecated
     private static final Map<Integer, Art> BY_ID = Maps.newHashMap();
 
@@ -70,7 +71,7 @@ public abstract class Art extends OldEnum<Art> implements Keyed {
     public static Art getByName(@NotNull String name) {
         Preconditions.checkArgument(name != null, "Name cannot be null");
 
-        return Registry.ART.get(NamespacedKey.fromString(name.toLowerCase(java.util.Locale.ENGLISH)));
+        return Registry.ART.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
     }
 
     /**
@@ -130,7 +131,7 @@ public abstract class Art extends OldEnum<Art> implements Keyed {
     @NotNull
     @Deprecated
     public static Art valueOf(@NotNull String name) {
-        Art art = Registry.ART.get(NamespacedKey.fromString(name.toLowerCase()));
+        Art art = Registry.ART.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(art != null, "No Art found with the name %s", name);
         return art;
     }

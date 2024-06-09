@@ -3,9 +3,12 @@ package org.bukkit.inventory;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableMap;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.Translatable;
 import org.bukkit.Utility;
 import org.bukkit.configuration.serialization.ConfigurationSerializable;
@@ -127,21 +130,22 @@ public class ItemStack implements Cloneable, ConfigurationSerializable, Translat
      * @deprecated this method uses an ambiguous data byte object
      */
     @Deprecated
-    public ItemStack(@NotNull final Material type, final int amount, final short damage, @Nullable final Byte data) {
+    public ItemStack(@NotNull Material type, final int amount, final short damage, @Nullable final Byte data) {
         Preconditions.checkArgument(type != null, "Material cannot be null");
         if (type.isLegacy()) {
-            if (data != null) {
-                this.type = Bukkit.getUnsafe().fromLegacy(type, data).getBlockType().getItemType();
-                this.data = type.getNewData(data);
+            if (type.getMaxDurability() > 0) {
+                type = Bukkit.getUnsafe().fromLegacy(new MaterialData(type, data == null ? 0 : data), true);
             } else {
-                this.type = Bukkit.getUnsafe().fromLegacy(type).asItemType();
+                type = Bukkit.getUnsafe().fromLegacy(new MaterialData(type, data == null ? (byte) damage : data), true);
             }
-        } else {
-            this.type = type.asItemType();
         }
+        this.type = type.asItemType();
         this.amount = amount;
         if (damage != 0) {
             setDurability(damage);
+        }
+        if (data != null) {
+            createData(data);
         }
     }
 
@@ -275,18 +279,21 @@ public class ItemStack implements Cloneable, ConfigurationSerializable, Translat
     }
 
     /**
-     * Get the maximum stacksize for the item type hold in this ItemStack.
-     * (Returns -1 if it has no idea)
+     * Get the maximum stack size for this item. If this item has a max stack
+     * size component ({@link ItemMeta#hasMaxStackSize()}), the value of that
+     * component will be returned. Otherwise, this item's ItemType's {@link
+     * ItemType#getMaxStackSize() default maximum stack size} will be returned
+     * instead.
      *
-     * @return The maximum you can stack this item type to.
+     * @return The maximum you can stack this item to.
      */
     @Utility
     public int getMaxStackSize() {
-        ItemType itemType = getType();
-        if (itemType != null) {
-            return itemType.getMaxStackSize();
+        if (meta != null && meta.hasMaxStackSize()) {
+            return meta.getMaxStackSize();
         }
-        return -1;
+
+        return getType().getMaxStackSize();
     }
 
     private void createData(final byte data) {
@@ -493,6 +500,17 @@ public class ItemStack implements Cloneable, ConfigurationSerializable, Translat
         return level;
     }
 
+    /**
+     * Removes all enchantments on this ItemStack.
+     */
+    public void removeEnchantments() {
+        if (meta == null) {
+            return;
+        }
+
+        meta.removeEnchantments();
+    }
+
     @Override
     @NotNull
     @Utility
@@ -565,7 +583,11 @@ public class ItemStack implements Cloneable, ConfigurationSerializable, Translat
                 Map<?, ?> map = (Map<?, ?>) raw;
 
                 for (Map.Entry<?, ?> entry : map.entrySet()) {
-                    Enchantment enchantment = Enchantment.getByName(entry.getKey().toString());
+                    String stringKey = entry.getKey().toString();
+                    stringKey = Bukkit.getUnsafe().get(Enchantment.class, stringKey);
+                    NamespacedKey key = NamespacedKey.fromString(stringKey.toLowerCase(Locale.ROOT));
+
+                    Enchantment enchantment = Bukkit.getUnsafe().get(Registry.ENCHANTMENT, key);
 
                     if ((enchantment != null) && (entry.getValue() instanceof Integer)) {
                         result.addUnsafeEnchantment(enchantment, (Integer) entry.getValue());

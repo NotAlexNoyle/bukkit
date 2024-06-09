@@ -127,14 +127,14 @@ public interface AreaEffectCloud extends Entity {
      * @return particle the set particle type
      */
     @NotNull
-    Particle<?> getParticle();
+    Particle getParticle();
 
     /**
      * Sets the particle which this cloud will be composed of
      *
      * @param particle the new particle type
      */
-    void setParticle(@NotNull Particle<?> particle);
+    void setParticle(@NotNull Particle particle);
 
     /**
      * Sets the particle which this cloud will be composed of
@@ -144,7 +144,7 @@ public interface AreaEffectCloud extends Entity {
      * @param data the data to use for the particle or null,
      *             the type of this depends on {@link Particle#getDataType()}
      */
-    <T> void setParticle(@NotNull Particle<T> particle, @Nullable T data);
+    <T> void setParticle(@NotNull Particle.Typed<T> particle, @Nullable T data);
 
     /**
      * Sets the underlying potion data
@@ -153,7 +153,7 @@ public interface AreaEffectCloud extends Entity {
      * @deprecated Upgraded / extended potions are now their own {@link PotionType} use {@link #setBasePotionType} instead.
      */
     @Deprecated
-    void setBasePotionData(@NotNull PotionData data);
+    void setBasePotionData(@Nullable PotionData data);
 
     /**
      * Returns the potion data about the base potion
@@ -161,7 +161,7 @@ public interface AreaEffectCloud extends Entity {
      * @return a PotionData object
      * @deprecated Upgraded / extended potions are now their own {@link PotionType} use {@link #getBasePotionType()} instead.
      */
-    @NotNull
+    @Nullable
     @Deprecated
     PotionData getBasePotionData();
 
@@ -170,14 +170,14 @@ public interface AreaEffectCloud extends Entity {
      *
      * @param type PotionType to set the base potion state to
      */
-    void setBasePotionType(@NotNull PotionType type);
+    void setBasePotionType(@Nullable PotionType type);
 
     /**
      * Returns the potion type about the base potion
      *
      * @return a PotionType object
      */
-    @NotNull
+    @Nullable
     PotionType getBasePotionType();
 
     /**

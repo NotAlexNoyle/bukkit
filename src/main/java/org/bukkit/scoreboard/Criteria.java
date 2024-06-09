@@ -281,7 +281,7 @@ public interface Criteria {
      * @throws IllegalArgumentException if {@link Statistic#getType()} is anything other than {@link Type#BLOCK}
      */
     @NotNull
-    public static Criteria statistic(@NotNull Statistic statistic, @NotNull BlockType<?> blockType) {
+    public static Criteria statistic(@NotNull Statistic statistic, @NotNull BlockType blockType) {
         Preconditions.checkArgument(statistic != null, "statistic must not be null");
         Preconditions.checkArgument(blockType != null, "blockType must not be null");
         Preconditions.checkArgument(statistic.getType() == Type.BLOCK, "Statistic type must be of type block");
@@ -313,7 +313,7 @@ public interface Criteria {
      * @throws IllegalArgumentException if {@link Statistic#getType()} is not {@link Type#ENTITY}
      */
     @NotNull
-    public static Criteria statistic(@NotNull Statistic statistic, @NotNull EntityType<?> entityType) {
+    public static Criteria statistic(@NotNull Statistic statistic, @NotNull EntityType entityType) {
         Preconditions.checkArgument(statistic != null, "statistic must not be null");
         Preconditions.checkArgument(entityType != null, "entityType must not be null");
         Preconditions.checkArgument(statistic.getType() == Type.ENTITY, "statistic type must be ENTITY, given %s", statistic.getType());

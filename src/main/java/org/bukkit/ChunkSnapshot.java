@@ -44,7 +44,7 @@ public interface ChunkSnapshot {
      * @return block type
      */
     @NotNull
-    BlockType<?> getBlockType(int x, int y, int z);
+    BlockType getBlockType(int x, int y, int z);
 
     /**
      * Get block data for block at corresponding coordinate in the chunk

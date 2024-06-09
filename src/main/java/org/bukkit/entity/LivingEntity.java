@@ -67,7 +67,7 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      *     sight
      */
     @NotNull
-    public List<Block> getLineOfSight(@Nullable Set<BlockType<?>> transparent, int maxDistance);
+    public List<Block> getLineOfSight(@Nullable Set<BlockType> transparent, int maxDistance);
 
     /**
      * Gets the block that the living entity has targeted.
@@ -83,7 +83,7 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      * @return block that the living entity has targeted
      */
     @NotNull
-    public Block getTargetBlock(@Nullable Set<BlockType<?>> transparent, int maxDistance);
+    public Block getTargetBlock(@Nullable Set<BlockType> transparent, int maxDistance);
 
     /**
      * Gets the last two blocks along the living entity's line of sight.
@@ -99,7 +99,7 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      *     line of sight
      */
     @NotNull
-    public List<Block> getLastTwoTargetBlocks(@Nullable Set<BlockType<?>> transparent, int maxDistance);
+    public List<Block> getLastTwoTargetBlocks(@Nullable Set<BlockType> transparent, int maxDistance);
 
     /**
      * Gets the block that the living entity has targeted.
@@ -195,6 +195,32 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      * @param ticks maximum amount of air
      */
     public void setMaximumAir(int ticks);
+
+    /**
+     * Gets the item that the player is using (eating food, drawing back a bow,
+     * blocking, etc.)
+     *
+     * @return the item being used by the player, or null if they are not using
+     * an item
+     */
+    @Nullable
+    public ItemStack getItemInUse();
+
+    /**
+     * Gets the number of ticks remaining for the current item's usage.
+     *
+     * @return The number of ticks remaining
+     */
+    public int getItemInUseTicks();
+
+    /**
+     * Sets the number of ticks that remain for the current item's usage.
+     * Applies to items that take time to use, like eating food, drawing a bow,
+     * or throwing a trident.
+     *
+     * @param ticks The number of ticks remaining
+     */
+    public void setItemInUseTicks(int ticks);
 
     /**
      * Gets the time in ticks until the next arrow leaves the entity's body.
@@ -732,8 +758,10 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
      * debuffs.
      *
      * @return the entity category
+     * @deprecated entity groupings are now managed by tags, not categories
      */
     @NotNull
+    @Deprecated
     public EntityCategory getCategory();
 
     /**

@@ -57,12 +57,22 @@ public interface BlockState extends Metadatable {
     BlockState copy();
 
     /**
+     * Copies the state to another block as an unplaced BlockState.
+     *
+     * @param location the location to copy the block state to
+     * @return the new block state
+     */
+    @NotNull
+    @ApiStatus.Experimental
+    BlockState copy(@NotNull Location location);
+
+    /**
      * Gets the type of this block state.
      *
      * @return block type
      */
     @NotNull
-    BlockType<?> getType();
+    BlockType getType();
 
     /**
      * Gets the current light level of the block represented by this block state.
@@ -155,7 +165,7 @@ public interface BlockState extends Metadatable {
      *
      * @param type block type to change this block state to
      */
-    void setType(@NotNull BlockType<?> type);
+    void setType(@NotNull BlockType type);
 
     /**
      * Attempts to update the block represented by this state, setting it to

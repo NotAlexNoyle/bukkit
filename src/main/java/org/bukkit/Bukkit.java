@@ -28,6 +28,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityFactory;
+import org.bukkit.entity.EntitySnapshot;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.SpawnCategory;
 import org.bukkit.event.inventory.InventoryType;
@@ -39,12 +41,14 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemCraftResult;
 import org.bukkit.inventory.ItemFactory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.Merchant;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.loot.LootTable;
 import org.bukkit.map.MapView;
 import org.bukkit.packs.DataPackManager;
+import org.bukkit.packs.ResourcePack;
 import org.bukkit.permissions.Permissible;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.ServicesManager;
@@ -261,6 +265,15 @@ public final class Bukkit {
         return server.getAllowNether();
     }
 
+    /**
+     * Gets whether the server is logging the IP addresses of players.
+     *
+     * @return whether the server is logging the IP addresses of players
+     */
+    public static boolean isLoggingIPs() {
+        return server.isLoggingIPs();
+    }
+
     @NotNull
     public static List<String> getInitialEnabledPacks() {
         return server.getInitialEnabledPacks();
@@ -279,6 +292,16 @@ public final class Bukkit {
     @NotNull
     public static DataPackManager getDataPackManager() {
         return server.getDataPackManager();
+    }
+
+    /**
+     * Gets the resource pack configured to be sent to clients by the server.
+     *
+     * @return the resource pack
+     */
+    @Nullable
+    public static ResourcePack getServerResourcePack() {
+        return server.getServerResourcePack();
     }
 
     /**
@@ -1030,7 +1053,7 @@ public final class Bukkit {
      * @param world The world the crafting takes place in.
      * @param player The player to imitate the crafting event on.
      * @return the {@link ItemStack} resulting from the given crafting matrix, if no recipe is found
-     * an ItemStack of {@link org.bukkit.inventory.ItemType#AIR} is returned.
+     * an ItemStack of {@link ItemType#AIR} is returned.
      */
     @NotNull
     public static ItemStack craftItem(@NotNull ItemStack[] craftingMatrix, @NotNull World world, @NotNull Player player) {
@@ -1053,7 +1076,7 @@ public final class Bukkit {
      *                       Must not contain more than 9 items.
      * @param world The world the crafting takes place in.
      * @return the {@link ItemStack} resulting from the given crafting matrix, if no recipe is found
-     * an ItemStack of {@link Material#AIR} is returned.
+     * an ItemStack of {@link ItemType#AIR} is returned.
      */
     @NotNull
     public static ItemStack craftItem(@NotNull ItemStack[] craftingMatrix, @NotNull World world) {
@@ -1146,6 +1169,16 @@ public final class Bukkit {
      */
     public static boolean isEnforcingSecureProfiles() {
         return server.isEnforcingSecureProfiles();
+    }
+
+    /**
+     * Gets whether this server is allowing connections transferred from other
+     * servers.
+     *
+     * @return true if the server accepts transfers, false otherwise
+     */
+    public static boolean isAcceptingTransfers() {
+        return server.isAcceptingTransfers();
     }
 
     /**
@@ -1695,6 +1728,17 @@ public final class Bukkit {
     }
 
     /**
+     * Gets the instance of the entity factory (for {@link EntitySnapshot}).
+     *
+     * @return the entity factory
+     * @see EntityFactory
+     */
+    @NotNull
+    public static EntityFactory getEntityFactory() {
+        return server.getEntityFactory();
+    }
+
+    /**
      * Gets the instance of the scoreboard manager.
      * <p>
      * This will only exist after the first world has loaded.
@@ -1936,7 +1980,7 @@ public final class Bukkit {
      * @return new data instance
      */
     @NotNull
-    public static <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType) {
+    public static <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType) {
         return server.createBlockData(blockType);
     }
 
@@ -1950,7 +1994,7 @@ public final class Bukkit {
      * @return new data instance
      */
     @NotNull
-    public static <B extends BlockData> B createBlockData(@NotNull BlockType<B> blockType, @Nullable Consumer<? super B> consumer) {
+    public static <B extends BlockData> B createBlockData(@NotNull BlockType.Typed<B> blockType, @Nullable Consumer<? super B> consumer) {
         return server.createBlockData(blockType, consumer);
     }
 
@@ -1980,7 +2024,7 @@ public final class Bukkit {
      */
     @NotNull
     @Contract("null, null -> fail")
-    public static <B extends BlockData> B createBlockData(@Nullable BlockType<B> blockType, @Nullable String data) throws IllegalArgumentException {
+    public static <B extends BlockData> B createBlockData(@Nullable BlockType.Typed<B> blockType, @Nullable String data) throws IllegalArgumentException {
         return server.createBlockData(blockType, data);
     }
 
@@ -2003,7 +2047,7 @@ public final class Bukkit {
      * @return the tag or null
      */
     @Nullable
-    public static <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<? super T> clazz) {
+    public static <T extends Keyed> Tag<T> getTag(@NotNull String registry, @NotNull NamespacedKey tag, @NotNull Class<T> clazz) {
         return server.getTag(registry, tag, clazz);
     }
 
@@ -2021,7 +2065,7 @@ public final class Bukkit {
      * @return all defined tags
      */
     @NotNull
-    public static <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<? super T> clazz) {
+    public static <T extends Keyed> Iterable<Tag<T>> getTags(@NotNull String registry, @NotNull Class<T> clazz) {
         return server.getTags(registry, clazz);
     }
 
@@ -2084,7 +2128,7 @@ public final class Bukkit {
      * @return the corresponding registry or null if not present
      */
     @Nullable
-    public static <T extends Keyed> Registry<T> getRegistry(@NotNull Class<? super T> tClass) {
+    public static <T extends Keyed> Registry<T> getRegistry(@NotNull Class<T> tClass) {
         return server.getRegistry(tClass);
     }
 

@@ -3,7 +3,10 @@ package org.bukkit.potion;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import java.util.List;
+import java.util.Locale;
 import org.bukkit.Keyed;
+import org.bukkit.MinecraftExperimental;
+import org.bukkit.MinecraftExperimental.Requires;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.util.OldEnum;
@@ -14,8 +17,7 @@ import org.jetbrains.annotations.Nullable;
  * This class reflects and matches each potion state that can be obtained from
  * the Creative mode inventory
  */
-public abstract class PotionType extends OldEnum<PotionType> implements Keyed {
-    public static final PotionType EMPTY = getPotionType("empty");
+public abstract class PotionType implements OldEnum<PotionType>, Keyed {
     public static final PotionType WATER = getPotionType("water");
     public static final PotionType MUNDANE = getPotionType("mundane");
     public static final PotionType THICK = getPotionType("thick");
@@ -58,6 +60,14 @@ public abstract class PotionType extends OldEnum<PotionType> implements Keyed {
     public static final PotionType STRONG_TURTLE_MASTER = getPotionType("strong_turtle_master");
     public static final PotionType SLOW_FALLING = getPotionType("slow_falling");
     public static final PotionType LONG_SLOW_FALLING = getPotionType("long_slow_falling");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PotionType WIND_CHARGED = getPotionType("wind_charged");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PotionType WEAVING = getPotionType("weaving");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PotionType OOZING = getPotionType("oozing");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PotionType INFESTED = getPotionType("infested");
 
     @NotNull
     private static PotionType getPotionType(@NotNull String key) {
@@ -133,8 +143,7 @@ public abstract class PotionType extends OldEnum<PotionType> implements Keyed {
     @NotNull
     @Deprecated
     public static PotionType valueOf(@NotNull String name) {
-        name = convertLegacy(name);
-        PotionType potionType = Registry.POTION.get(NamespacedKey.fromString(name.toLowerCase()));
+        PotionType potionType = Registry.POTION.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         Preconditions.checkArgument(potionType != null, "No potion type found with the name %s", name);
         return potionType;
     }
@@ -147,28 +156,5 @@ public abstract class PotionType extends OldEnum<PotionType> implements Keyed {
     @Deprecated
     public static PotionType[] values() {
         return Lists.newArrayList(Registry.POTION).toArray(new PotionType[0]);
-    }
-
-    private static String convertLegacy(String from) {
-        if (from == null) {
-            return null;
-        }
-
-        switch (from.toLowerCase()) {
-            case "uncraftable":
-                return "empty";
-            case "jump":
-                return "leaping";
-            case "speed":
-                return "swiftness";
-            case "instant_heal":
-                return "healing";
-            case "instant_damage":
-                return "harming";
-            case "regen":
-                return "regeneration";
-        }
-
-        return from;
     }
 }

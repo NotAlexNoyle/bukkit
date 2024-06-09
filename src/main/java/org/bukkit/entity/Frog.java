@@ -2,6 +2,7 @@ package org.bukkit.entity;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
@@ -47,7 +48,7 @@ public interface Frog extends Animals {
     /**
      * Represents the variant of a frog - ie its color.
      */
-    abstract class Variant extends OldEnum<Variant> implements Keyed {
+    abstract class Variant implements OldEnum<Variant>, Keyed {
 
         /**
          * Temperate (brown-orange) frog.
@@ -78,7 +79,7 @@ public interface Frog extends Animals {
         @NotNull
         @Deprecated
         public static Variant valueOf(@NotNull String name) {
-            Variant variant = Registry.FROG_VARIANT.get(NamespacedKey.fromString(name.toLowerCase()));
+            Variant variant = Registry.FROG_VARIANT.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
             Preconditions.checkArgument(variant != null, "No frog variant found with the name %s", name);
             return variant;
         }

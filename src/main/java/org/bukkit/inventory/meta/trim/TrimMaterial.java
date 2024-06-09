@@ -3,12 +3,13 @@ package org.bukkit.inventory.meta.trim;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
+import org.bukkit.Translatable;
 import org.bukkit.inventory.ItemType;
 
 /**
  * Represents a material that may be used in an {@link ArmorTrim}.
  */
-public interface TrimMaterial extends Keyed {
+public interface TrimMaterial extends Keyed, Translatable {
 
     /**
      * {@link ItemType#QUARTZ}.

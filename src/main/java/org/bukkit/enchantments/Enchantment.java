@@ -2,9 +2,13 @@ package org.bukkit.enchantments;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.Keyed;
+import org.bukkit.MinecraftExperimental;
+import org.bukkit.MinecraftExperimental.Requires;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
+import org.bukkit.Translatable;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -13,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The various type of enchantments that may be added to armour or weapons
  */
-public abstract class Enchantment implements Keyed {
+public abstract class Enchantment implements Keyed, Translatable {
     /**
      * Provides protection against environmental damage
      */
@@ -102,7 +106,7 @@ public abstract class Enchantment implements Keyed {
     /**
      * Increases damage against targets when using a sweep attack
      */
-    public static final Enchantment SWEEPING = getEnchantment("sweeping");
+    public static final Enchantment SWEEPING_EDGE = getEnchantment("sweeping_edge");
 
     /**
      * Increases the rate at which you mine/dig
@@ -192,6 +196,24 @@ public abstract class Enchantment implements Keyed {
     public static final Enchantment PIERCING = getEnchantment("piercing");
 
     /**
+     * Increases fall damage of maces
+     */
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Enchantment DENSITY = getEnchantment("density");
+
+    /**
+     * Reduces armor effectiveness against maces
+     */
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Enchantment BREACH = getEnchantment("breach");
+
+    /**
+     * Emits wind burst upon hitting enemy
+     */
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final Enchantment WIND_BURST = getEnchantment("wind_burst");
+
+    /**
      * Allows mending the item using experience orbs
      */
     public static final Enchantment MENDING = getEnchantment("mending");
@@ -249,8 +271,10 @@ public abstract class Enchantment implements Keyed {
      * Gets the type of {@link ItemStack} that may fit this Enchantment.
      *
      * @return Target type of the Enchantment
+     * @deprecated enchantment groupings are now managed by tags, not categories
      */
     @NotNull
+    @Deprecated
     public abstract EnchantmentTarget getItemTarget();
 
     /**
@@ -328,70 +352,18 @@ public abstract class Enchantment implements Keyed {
             return null;
         }
 
-        name = convertLegacy(name);
-        return getByKey(NamespacedKey.fromString(name.toLowerCase()));
+        return getByKey(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
     }
 
     /**
      * Gets an array of all the registered {@link Enchantment}s
      *
      * @return Array of enchantments
-     * @deprecated use {@link Registry#iterator()}
+     * @deprecated use {@link Registry#iterator() Registry.ENCHANTMENT.iterator()}
      */
     @NotNull
     @Deprecated
     public static Enchantment[] values() {
         return Lists.newArrayList(Registry.ENCHANTMENT).toArray(new Enchantment[0]);
-    }
-
-    private static String convertLegacy(String from) {
-        if (from == null) {
-            return null;
-        }
-
-        switch (from.toLowerCase()) {
-            case "protection_environmental":
-                return "protection";
-            case "protection_fire":
-                return "fire_protection";
-            case "protection_fall":
-                return "feather_falling";
-            case "protection_explosions":
-                return "blast_protection";
-            case "protection_projectile":
-                return "projectile_protection";
-            case "oxygen":
-                return "respiration";
-            case "water_worker":
-                return "aqua_affinity";
-            case "damage_all":
-                return "sharpness";
-            case "damage_undead":
-                return "smite";
-            case "damage_arthropods":
-                return "bane_of_arthropods";
-            case "loot_bonus_mobs":
-                return "looting";
-            case "sweeping_edge":
-                return "sweeping";
-            case "dig_speed":
-                return "efficiency";
-            case "durability":
-                return "unbreaking";
-            case "loot_bonus_blocks":
-                return "fortune";
-            case "arrow_damage":
-                return "power";
-            case "arrow_knockback":
-                return "punch";
-            case "arrow_fire":
-                return "flame";
-            case "arrow_infinite":
-                return "infinity";
-            case "luck":
-                return "luck_of_the_sea";
-        }
-
-        return from;
     }
 }

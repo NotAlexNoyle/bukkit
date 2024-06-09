@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
  * @deprecated only for backwards compatibility.
  */
 @Deprecated
-public abstract class OldEnum<T extends OldEnum<T>> implements Comparable<T> {
+public interface OldEnum<T extends OldEnum<T>> extends Comparable<T> {
     /**
      * @param other to compare to.
      * @return negative if this old enum is lower, zero if equal and positive if higher than the given old enum.
@@ -16,7 +16,7 @@ public abstract class OldEnum<T extends OldEnum<T>> implements Comparable<T> {
      */
     @Deprecated
     @Override
-    public abstract int compareTo(@NotNull T other);
+    int compareTo(@NotNull T other);
 
     /**
      * @return the name of the old enum.
@@ -24,12 +24,12 @@ public abstract class OldEnum<T extends OldEnum<T>> implements Comparable<T> {
      */
     @NotNull
     @Deprecated
-    public abstract String name();
+    String name();
 
     /**
      * @return the ordinal of the old enum.
      * @deprecated only for backwards compatibility, it is not guaranteed that an old enum always has the same ordinal.
      */
     @Deprecated
-    public abstract int ordinal();
+    int ordinal();
 }

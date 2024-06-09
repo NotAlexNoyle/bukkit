@@ -6,6 +6,7 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -41,7 +42,7 @@ public class PlayerBucketEntityEvent extends PlayerEvent implements Cancellable 
     /**
      * Gets the bucket used to capture the {@link Entity}.
      *
-     * This refers to the bucket clicked with, eg {@link org.bukkit.inventory.ItemType#WATER_BUCKET}.
+     * This refers to the bucket clicked with, eg {@link ItemType#WATER_BUCKET}.
      *
      * @return The used bucket
      */
@@ -54,7 +55,7 @@ public class PlayerBucketEntityEvent extends PlayerEvent implements Cancellable 
      * Gets the bucket that the {@link Entity} will be put into.
      *
      * This refers to the bucket with the entity, eg
-     * {@link org.bukkit.inventory.ItemType#PUFFERFISH_BUCKET}.
+     * {@link ItemType#PUFFERFISH_BUCKET}.
      *
      * @return The bucket that the {@link Entity} will be put into
      */

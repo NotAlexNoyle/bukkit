@@ -3,8 +3,11 @@ package org.bukkit.block.banner;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import org.bukkit.Keyed;
+import org.bukkit.MinecraftExperimental;
+import org.bukkit.MinecraftExperimental.Requires;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.util.OldEnum;
@@ -12,7 +15,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class PatternType extends OldEnum<PatternType> implements Keyed {
+public abstract class PatternType implements OldEnum<PatternType>, Keyed {
     public static final PatternType BASE = getPatternType("base");
     public static final PatternType SQUARE_BOTTOM_LEFT = getPatternType("square_bottom_left");
     public static final PatternType SQUARE_BOTTOM_RIGHT = getPatternType("square_bottom_right");
@@ -54,6 +57,10 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
     public static final PatternType MOJANG = getPatternType("mojang");
     public static final PatternType GLOBE = getPatternType("globe");
     public static final PatternType PIGLIN = getPatternType("piglin");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PatternType FLOW = getPatternType("flow");
+    @MinecraftExperimental(Requires.UPDATE_1_21)
+    public static final PatternType GUSTER = getPatternType("guster");
 
     @NotNull
     private static PatternType getPatternType(@NotNull String key) {
@@ -74,7 +81,7 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
      * @deprecated magic value
      */
     @NotNull
-    @Deprecated
+    @Deprecated(forRemoval = true)
     public abstract String getIdentifier();
 
     /**
@@ -88,7 +95,7 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
      */
     @Contract("null -> null")
     @Nullable
-    @Deprecated
+    @Deprecated(forRemoval = true)
     public static PatternType getByIdentifier(@Nullable String identifier) {
         if (identifier == null) {
             return null;
@@ -107,6 +114,19 @@ public abstract class PatternType extends OldEnum<PatternType> implements Keyed 
         }
 
         return null;
+    }
+
+    /**
+     * @param name of the patternType.
+     * @return the patternType with the given name.
+     * @deprecated only for backwards compatibility, use {@link Registry#get(NamespacedKey)} instead.
+     */
+    @NotNull
+    @Deprecated
+    public static PatternType valueOf(@NotNull String name) {
+        PatternType patternType = Registry.BANNER_PATTERN.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
+        Preconditions.checkArgument(patternType != null, "No PatternType found with the name %s", name);
+        return patternType;
     }
 
     /**

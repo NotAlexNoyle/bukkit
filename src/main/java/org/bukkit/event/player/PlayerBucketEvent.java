@@ -35,7 +35,7 @@ public abstract class PlayerBucketEvent extends PlayerEvent implements Cancellab
 
     @Deprecated
     public PlayerBucketEvent(@NotNull final Player who, @NotNull final Block block, @NotNull final Block blockClicked, @NotNull final BlockFace blockFace, @NotNull final Material bucket, @NotNull final ItemStack itemInHand, @NotNull final EquipmentSlot hand) {
-        this(who, block, blockClicked, blockFace, bucket.asItemType(), itemInHand, hand);
+        this(who, block, blockClicked, blockFace, bucket != null ? bucket.asItemType() : null, itemInHand, hand);
     }
 
     public PlayerBucketEvent(@NotNull final Player who, @NotNull final Block block, @NotNull final Block blockClicked, @NotNull final BlockFace blockFace, @NotNull final ItemType bucket, @NotNull final ItemStack itemInHand, @NotNull final EquipmentSlot hand) {

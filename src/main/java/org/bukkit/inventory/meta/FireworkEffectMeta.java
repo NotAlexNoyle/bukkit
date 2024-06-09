@@ -1,12 +1,13 @@
 package org.bukkit.inventory.meta;
 
 import org.bukkit.FireworkEffect;
+import org.bukkit.inventory.ItemType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Represents a meta that can store a single FireworkEffect. An example
- * includes {@link org.bukkit.inventory.ItemType#FIREWORK_STAR}.
+ * includes {@link ItemType#FIREWORK_STAR}.
  */
 public interface FireworkEffectMeta extends ItemMeta {
 

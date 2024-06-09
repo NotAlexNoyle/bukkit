@@ -2,6 +2,7 @@ package org.bukkit;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.util.OldEnum;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
  * guarantee values will not be removed from this class. As such, you should not
  * depend on the ordinal values of this class.
  */
-public abstract class Sound extends OldEnum<Sound> implements Keyed {
+public abstract class Sound implements OldEnum<Sound>, Keyed {
 
     public static final Sound ENTITY_ALLAY_AMBIENT_WITH_ITEM = getSound("entity.allay.ambient_with_item");
     public static final Sound ENTITY_ALLAY_AMBIENT_WITHOUT_ITEM = getSound("entity.allay.ambient_without_item");
@@ -69,6 +70,19 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound BLOCK_ANVIL_PLACE = getSound("block.anvil.place");
     public static final Sound BLOCK_ANVIL_STEP = getSound("block.anvil.step");
     public static final Sound BLOCK_ANVIL_USE = getSound("block.anvil.use");
+    public static final Sound ENTITY_ARMADILLO_EAT = getSound("entity.armadillo.eat");
+    public static final Sound ENTITY_ARMADILLO_HURT = getSound("entity.armadillo.hurt");
+    public static final Sound ENTITY_ARMADILLO_HURT_REDUCED = getSound("entity.armadillo.hurt_reduced");
+    public static final Sound ENTITY_ARMADILLO_AMBIENT = getSound("entity.armadillo.ambient");
+    public static final Sound ENTITY_ARMADILLO_STEP = getSound("entity.armadillo.step");
+    public static final Sound ENTITY_ARMADILLO_DEATH = getSound("entity.armadillo.death");
+    public static final Sound ENTITY_ARMADILLO_ROLL = getSound("entity.armadillo.roll");
+    public static final Sound ENTITY_ARMADILLO_LAND = getSound("entity.armadillo.land");
+    public static final Sound ENTITY_ARMADILLO_SCUTE_DROP = getSound("entity.armadillo.scute_drop");
+    public static final Sound ENTITY_ARMADILLO_UNROLL_FINISH = getSound("entity.armadillo.unroll_finish");
+    public static final Sound ENTITY_ARMADILLO_PEEK = getSound("entity.armadillo.peek");
+    public static final Sound ENTITY_ARMADILLO_UNROLL_START = getSound("entity.armadillo.unroll_start");
+    public static final Sound ENTITY_ARMADILLO_BRUSH = getSound("entity.armadillo.brush");
     public static final Sound ITEM_ARMOR_EQUIP_CHAIN = getSound("item.armor.equip_chain");
     public static final Sound ITEM_ARMOR_EQUIP_DIAMOND = getSound("item.armor.equip_diamond");
     public static final Sound ITEM_ARMOR_EQUIP_ELYTRA = getSound("item.armor.equip_elytra");
@@ -78,6 +92,8 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ITEM_ARMOR_EQUIP_LEATHER = getSound("item.armor.equip_leather");
     public static final Sound ITEM_ARMOR_EQUIP_NETHERITE = getSound("item.armor.equip_netherite");
     public static final Sound ITEM_ARMOR_EQUIP_TURTLE = getSound("item.armor.equip_turtle");
+    public static final Sound ITEM_ARMOR_EQUIP_WOLF = getSound("item.armor.equip_wolf");
+    public static final Sound ITEM_ARMOR_UNEQUIP_WOLF = getSound("item.armor.unequip_wolf");
     public static final Sound ENTITY_ARMOR_STAND_BREAK = getSound("entity.armor_stand.break");
     public static final Sound ENTITY_ARMOR_STAND_FALL = getSound("entity.armor_stand.fall");
     public static final Sound ENTITY_ARMOR_STAND_HIT = getSound("entity.armor_stand.hit");
@@ -169,6 +185,11 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_BLAZE_SHOOT = getSound("entity.blaze.shoot");
     public static final Sound ENTITY_BOAT_PADDLE_LAND = getSound("entity.boat.paddle_land");
     public static final Sound ENTITY_BOAT_PADDLE_WATER = getSound("entity.boat.paddle_water");
+    public static final Sound ENTITY_BOGGED_AMBIENT = getSound("entity.bogged.ambient");
+    public static final Sound ENTITY_BOGGED_DEATH = getSound("entity.bogged.death");
+    public static final Sound ENTITY_BOGGED_HURT = getSound("entity.bogged.hurt");
+    public static final Sound ENTITY_BOGGED_SHEAR = getSound("entity.bogged.shear");
+    public static final Sound ENTITY_BOGGED_STEP = getSound("entity.bogged.step");
     public static final Sound BLOCK_BONE_BLOCK_BREAK = getSound("block.bone_block.break");
     public static final Sound BLOCK_BONE_BLOCK_FALL = getSound("block.bone_block.fall");
     public static final Sound BLOCK_BONE_BLOCK_HIT = getSound("block.bone_block.hit");
@@ -181,6 +202,8 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ITEM_BOTTLE_EMPTY = getSound("item.bottle.empty");
     public static final Sound ITEM_BOTTLE_FILL = getSound("item.bottle.fill");
     public static final Sound ITEM_BOTTLE_FILL_DRAGONBREATH = getSound("item.bottle.fill_dragonbreath");
+    public static final Sound ENTITY_BREEZE_CHARGE = getSound("entity.breeze.charge");
+    public static final Sound ENTITY_BREEZE_DEFLECT = getSound("entity.breeze.deflect");
     public static final Sound ENTITY_BREEZE_INHALE = getSound("entity.breeze.inhale");
     public static final Sound ENTITY_BREEZE_IDLE_GROUND = getSound("entity.breeze.idle_ground");
     public static final Sound ENTITY_BREEZE_IDLE_AIR = getSound("entity.breeze.idle_air");
@@ -190,6 +213,8 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_BREEZE_SLIDE = getSound("entity.breeze.slide");
     public static final Sound ENTITY_BREEZE_DEATH = getSound("entity.breeze.death");
     public static final Sound ENTITY_BREEZE_HURT = getSound("entity.breeze.hurt");
+    public static final Sound ENTITY_BREEZE_WHIRL = getSound("entity.breeze.whirl");
+    public static final Sound ENTITY_BREEZE_WIND_BURST = getSound("entity.breeze.wind_burst");
     public static final Sound BLOCK_BREWING_STAND_BREW = getSound("block.brewing_stand.brew");
     public static final Sound ITEM_BRUSH_BRUSHING_GENERIC = getSound("item.brush.brushing.generic");
     public static final Sound ITEM_BRUSH_BRUSHING_SAND = getSound("item.brush.brushing.sand");
@@ -311,6 +336,11 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound BLOCK_CHORUS_FLOWER_DEATH = getSound("block.chorus_flower.death");
     public static final Sound BLOCK_CHORUS_FLOWER_GROW = getSound("block.chorus_flower.grow");
     public static final Sound ITEM_CHORUS_FRUIT_TELEPORT = getSound("item.chorus_fruit.teleport");
+    public static final Sound BLOCK_COBWEB_BREAK = getSound("block.cobweb.break");
+    public static final Sound BLOCK_COBWEB_STEP = getSound("block.cobweb.step");
+    public static final Sound BLOCK_COBWEB_PLACE = getSound("block.cobweb.place");
+    public static final Sound BLOCK_COBWEB_HIT = getSound("block.cobweb.hit");
+    public static final Sound BLOCK_COBWEB_FALL = getSound("block.cobweb.fall");
     public static final Sound ENTITY_COD_AMBIENT = getSound("entity.cod.ambient");
     public static final Sound ENTITY_COD_DEATH = getSound("entity.cod.death");
     public static final Sound ENTITY_COD_FLOP = getSound("entity.cod.flop");
@@ -413,6 +443,7 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_DONKEY_DEATH = getSound("entity.donkey.death");
     public static final Sound ENTITY_DONKEY_EAT = getSound("entity.donkey.eat");
     public static final Sound ENTITY_DONKEY_HURT = getSound("entity.donkey.hurt");
+    public static final Sound ENTITY_DONKEY_JUMP = getSound("entity.donkey.jump");
     public static final Sound BLOCK_DRIPSTONE_BLOCK_BREAK = getSound("block.dripstone_block.break");
     public static final Sound BLOCK_DRIPSTONE_BLOCK_STEP = getSound("block.dripstone_block.step");
     public static final Sound BLOCK_DRIPSTONE_BLOCK_PLACE = getSound("block.dripstone_block.place");
@@ -643,6 +674,11 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound BLOCK_HANGING_SIGN_FALL = getSound("block.hanging_sign.fall");
     public static final Sound BLOCK_HANGING_SIGN_HIT = getSound("block.hanging_sign.hit");
     public static final Sound BLOCK_HANGING_SIGN_PLACE = getSound("block.hanging_sign.place");
+    public static final Sound BLOCK_HEAVY_CORE_BREAK = getSound("block.heavy_core.break");
+    public static final Sound BLOCK_HEAVY_CORE_FALL = getSound("block.heavy_core.fall");
+    public static final Sound BLOCK_HEAVY_CORE_HIT = getSound("block.heavy_core.hit");
+    public static final Sound BLOCK_HEAVY_CORE_PLACE = getSound("block.heavy_core.place");
+    public static final Sound BLOCK_HEAVY_CORE_STEP = getSound("block.heavy_core.step");
     public static final Sound BLOCK_NETHER_WOOD_HANGING_SIGN_STEP = getSound("block.nether_wood_hanging_sign.step");
     public static final Sound BLOCK_NETHER_WOOD_HANGING_SIGN_BREAK = getSound("block.nether_wood_hanging_sign.break");
     public static final Sound BLOCK_NETHER_WOOD_HANGING_SIGN_FALL = getSound("block.nether_wood_hanging_sign.fall");
@@ -659,8 +695,13 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound BLOCK_TRIAL_SPAWNER_HIT = getSound("block.trial_spawner.hit");
     public static final Sound BLOCK_TRIAL_SPAWNER_FALL = getSound("block.trial_spawner.fall");
     public static final Sound BLOCK_TRIAL_SPAWNER_SPAWN_MOB = getSound("block.trial_spawner.spawn_mob");
+    public static final Sound BLOCK_TRIAL_SPAWNER_ABOUT_TO_SPAWN_ITEM = getSound("block.trial_spawner.about_to_spawn_item");
+    public static final Sound BLOCK_TRIAL_SPAWNER_SPAWN_ITEM = getSound("block.trial_spawner.spawn_item");
+    public static final Sound BLOCK_TRIAL_SPAWNER_SPAWN_ITEM_BEGIN = getSound("block.trial_spawner.spawn_item_begin");
     public static final Sound BLOCK_TRIAL_SPAWNER_DETECT_PLAYER = getSound("block.trial_spawner.detect_player");
+    public static final Sound BLOCK_TRIAL_SPAWNER_CHARGE_ACTIVATE = getSound("block.trial_spawner.charge_activate");
     public static final Sound BLOCK_TRIAL_SPAWNER_AMBIENT = getSound("block.trial_spawner.ambient");
+    public static final Sound BLOCK_TRIAL_SPAWNER_AMBIENT_CHARGED = getSound("block.trial_spawner.ambient_charged");
     public static final Sound BLOCK_TRIAL_SPAWNER_OPEN_SHUTTER = getSound("block.trial_spawner.open_shutter");
     public static final Sound BLOCK_TRIAL_SPAWNER_CLOSE_SHUTTER = getSound("block.trial_spawner.close_shutter");
     public static final Sound BLOCK_TRIAL_SPAWNER_EJECT_ITEM = getSound("block.trial_spawner.eject_item");
@@ -775,6 +816,9 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound BLOCK_LODESTONE_HIT = getSound("block.lodestone.hit");
     public static final Sound BLOCK_LODESTONE_FALL = getSound("block.lodestone.fall");
     public static final Sound ITEM_LODESTONE_COMPASS_LOCK = getSound("item.lodestone_compass.lock");
+    public static final Sound ITEM_MACE_SMASH_AIR = getSound("item.mace.smash_air");
+    public static final Sound ITEM_MACE_SMASH_GROUND = getSound("item.mace.smash_ground");
+    public static final Sound ITEM_MACE_SMASH_GROUND_HEAVY = getSound("item.mace.smash_ground_heavy");
     public static final Sound ENTITY_MAGMA_CUBE_DEATH = getSound("entity.magma_cube.death");
     public static final Sound ENTITY_MAGMA_CUBE_HURT = getSound("entity.magma_cube.hurt");
     public static final Sound ENTITY_MAGMA_CUBE_HURT_SMALL = getSound("entity.magma_cube.hurt_small");
@@ -839,6 +883,7 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_MULE_DEATH = getSound("entity.mule.death");
     public static final Sound ENTITY_MULE_EAT = getSound("entity.mule.eat");
     public static final Sound ENTITY_MULE_HURT = getSound("entity.mule.hurt");
+    public static final Sound ENTITY_MULE_JUMP = getSound("entity.mule.jump");
     public static final Sound MUSIC_CREATIVE = getSound("music.creative");
     public static final Sound MUSIC_CREDITS = getSound("music.credits");
     public static final Sound MUSIC_DISC_5 = getSound("music_disc.5");
@@ -979,6 +1024,7 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_OCELOT_HURT = getSound("entity.ocelot.hurt");
     public static final Sound ENTITY_OCELOT_AMBIENT = getSound("entity.ocelot.ambient");
     public static final Sound ENTITY_OCELOT_DEATH = getSound("entity.ocelot.death");
+    public static final Sound ITEM_OMINOUS_BOTTLE_DISPOSE = getSound("item.ominous_bottle.dispose");
     public static final Sound ENTITY_PAINTING_BREAK = getSound("entity.painting.break");
     public static final Sound ENTITY_PAINTING_PLACE = getSound("entity.painting.place");
     public static final Sound ENTITY_PANDA_PRE_SNEEZE = getSound("entity.panda.pre_sneeze");
@@ -998,6 +1044,7 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_PARROT_FLY = getSound("entity.parrot.fly");
     public static final Sound ENTITY_PARROT_HURT = getSound("entity.parrot.hurt");
     public static final Sound ENTITY_PARROT_IMITATE_BLAZE = getSound("entity.parrot.imitate.blaze");
+    public static final Sound ENTITY_PARROT_IMITATE_BOGGED = getSound("entity.parrot.imitate.bogged");
     public static final Sound ENTITY_PARROT_IMITATE_BREEZE = getSound("entity.parrot.imitate.breeze");
     public static final Sound ENTITY_PARROT_IMITATE_CREEPER = getSound("entity.parrot.imitate.creeper");
     public static final Sound ENTITY_PARROT_IMITATE_DROWNED = getSound("entity.parrot.imitate.drowned");
@@ -1402,6 +1449,19 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound UI_TOAST_CHALLENGE_COMPLETE = getSound("ui.toast.challenge_complete");
     public static final Sound UI_TOAST_IN = getSound("ui.toast.in");
     public static final Sound UI_TOAST_OUT = getSound("ui.toast.out");
+    public static final Sound BLOCK_VAULT_ACTIVATE = getSound("block.vault.activate");
+    public static final Sound BLOCK_VAULT_AMBIENT = getSound("block.vault.ambient");
+    public static final Sound BLOCK_VAULT_BREAK = getSound("block.vault.break");
+    public static final Sound BLOCK_VAULT_CLOSE_SHUTTER = getSound("block.vault.close_shutter");
+    public static final Sound BLOCK_VAULT_DEACTIVATE = getSound("block.vault.deactivate");
+    public static final Sound BLOCK_VAULT_EJECT_ITEM = getSound("block.vault.eject_item");
+    public static final Sound BLOCK_VAULT_FALL = getSound("block.vault.fall");
+    public static final Sound BLOCK_VAULT_HIT = getSound("block.vault.hit");
+    public static final Sound BLOCK_VAULT_INSERT_ITEM = getSound("block.vault.insert_item");
+    public static final Sound BLOCK_VAULT_INSERT_ITEM_FAIL = getSound("block.vault.insert_item_fail");
+    public static final Sound BLOCK_VAULT_OPEN_SHUTTER = getSound("block.vault.open_shutter");
+    public static final Sound BLOCK_VAULT_PLACE = getSound("block.vault.place");
+    public static final Sound BLOCK_VAULT_STEP = getSound("block.vault.step");
     public static final Sound ENTITY_VEX_AMBIENT = getSound("entity.vex.ambient");
     public static final Sound ENTITY_VEX_CHARGE = getSound("entity.vex.charge");
     public static final Sound ENTITY_VEX_DEATH = getSound("entity.vex.death");
@@ -1477,11 +1537,13 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound BLOCK_WET_GRASS_PLACE = getSound("block.wet_grass.place");
     public static final Sound BLOCK_WET_GRASS_STEP = getSound("block.wet_grass.step");
     public static final Sound BLOCK_WET_SPONGE_BREAK = getSound("block.wet_sponge.break");
+    public static final Sound BLOCK_WET_SPONGE_DRIES = getSound("block.wet_sponge.dries");
     public static final Sound BLOCK_WET_SPONGE_FALL = getSound("block.wet_sponge.fall");
     public static final Sound BLOCK_WET_SPONGE_HIT = getSound("block.wet_sponge.hit");
     public static final Sound BLOCK_WET_SPONGE_PLACE = getSound("block.wet_sponge.place");
     public static final Sound BLOCK_WET_SPONGE_STEP = getSound("block.wet_sponge.step");
-    public static final Sound ENTITY_GENERIC_WIND_BURST = getSound("entity.generic.wind_burst");
+    public static final Sound ENTITY_WIND_CHARGE_WIND_BURST = getSound("entity.wind_charge.wind_burst");
+    public static final Sound ENTITY_WIND_CHARGE_THROW = getSound("entity.wind_charge.throw");
     public static final Sound ENTITY_WITCH_AMBIENT = getSound("entity.witch.ambient");
     public static final Sound ENTITY_WITCH_CELEBRATE = getSound("entity.witch.celebrate");
     public static final Sound ENTITY_WITCH_DEATH = getSound("entity.witch.death");
@@ -1498,6 +1560,10 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_WITHER_SKELETON_HURT = getSound("entity.wither_skeleton.hurt");
     public static final Sound ENTITY_WITHER_SKELETON_STEP = getSound("entity.wither_skeleton.step");
     public static final Sound ENTITY_WITHER_SPAWN = getSound("entity.wither.spawn");
+    public static final Sound ITEM_WOLF_ARMOR_BREAK = getSound("item.wolf_armor.break");
+    public static final Sound ITEM_WOLF_ARMOR_CRACK = getSound("item.wolf_armor.crack");
+    public static final Sound ITEM_WOLF_ARMOR_DAMAGE = getSound("item.wolf_armor.damage");
+    public static final Sound ITEM_WOLF_ARMOR_REPAIR = getSound("item.wolf_armor.repair");
     public static final Sound ENTITY_WOLF_AMBIENT = getSound("entity.wolf.ambient");
     public static final Sound ENTITY_WOLF_DEATH = getSound("entity.wolf.death");
     public static final Sound ENTITY_WOLF_GROWL = getSound("entity.wolf.growl");
@@ -1554,6 +1620,9 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     public static final Sound ENTITY_ZOMBIE_VILLAGER_DEATH = getSound("entity.zombie_villager.death");
     public static final Sound ENTITY_ZOMBIE_VILLAGER_HURT = getSound("entity.zombie_villager.hurt");
     public static final Sound ENTITY_ZOMBIE_VILLAGER_STEP = getSound("entity.zombie_villager.step");
+    public static final Sound EVENT_MOB_EFFECT_BAD_OMEN = getSound("event.mob_effect.bad_omen");
+    public static final Sound EVENT_MOB_EFFECT_TRIAL_OMEN = getSound("event.mob_effect.trial_omen");
+    public static final Sound EVENT_MOB_EFFECT_RAID_OMEN = getSound("event.mob_effect.raid_omen");
 
     @NotNull
     private static Sound getSound(@NotNull String key) {
@@ -1571,7 +1640,7 @@ public abstract class Sound extends OldEnum<Sound> implements Keyed {
     @NotNull
     @Deprecated
     public static Sound valueOf(@NotNull String name) {
-        Sound sound = Registry.SOUNDS.get(NamespacedKey.fromString(name.toLowerCase()));
+        Sound sound = Registry.SOUNDS.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
         if (sound != null) {
             return sound;
         }

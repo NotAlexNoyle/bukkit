@@ -19,7 +19,7 @@ public interface SpawnEggMeta extends ItemMeta {
      */
     @Deprecated
     @Contract("-> fail")
-    EntityType<?> getSpawnedType();
+    EntityType getSpawnedType();
 
     /**
      * Set the type of entity this egg will spawn.
@@ -30,7 +30,7 @@ public interface SpawnEggMeta extends ItemMeta {
      */
     @Deprecated
     @Contract("_ -> fail")
-    void setSpawnedType(EntityType<?> type);
+    void setSpawnedType(EntityType type);
 
     /**
      * Gets the {@link EntitySnapshot} that will be spawned by this spawn egg or null if no entity

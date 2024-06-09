@@ -106,7 +106,7 @@ public interface RegionAccessor {
      * @return Block type at the given coordinates
      */
     @NotNull
-    BlockType<?> getType(@NotNull Location location);
+    BlockType getType(@NotNull Location location);
 
     /**
      * Gets the type of the block at the given coordinates.
@@ -117,7 +117,7 @@ public interface RegionAccessor {
      * @return Block type at the given coordinates
      */
     @NotNull
-    BlockType<?> getType(int x, int y, int z);
+    BlockType getType(int x, int y, int z);
 
     /**
      * Sets the {@link BlockData} at the given {@link Location}.
@@ -143,7 +143,7 @@ public interface RegionAccessor {
      * @param location The location of the block
      * @param blockType The type to set the block to
      */
-    void setType(@NotNull Location location, @NotNull BlockType<?> blockType);
+    void setType(@NotNull Location location, @NotNull BlockType blockType);
 
     /**
      * Sets the {@link BlockType} at the given coordinates.
@@ -153,7 +153,7 @@ public interface RegionAccessor {
      * @param z Z-coordinate of the block
      * @param blockType The type to set the block to
      */
-    void setType(int x, int y, int z, @NotNull BlockType<?> blockType);
+    void setType(int x, int y, int z, @NotNull BlockType blockType);
 
     /**
      * Creates a tree at the given {@link Location}
@@ -214,7 +214,7 @@ public interface RegionAccessor {
      * @return Resulting Entity of this method
      */
     @NotNull
-    <E extends Entity> E spawnEntity(@NotNull Location location, @NotNull EntityType<E> type);
+    <E extends Entity> E spawnEntity(@NotNull Location location, @NotNull EntityType.Typed<E> type);
 
     /**
      * Creates a new entity at the given {@link Location}.
@@ -241,7 +241,7 @@ public interface RegionAccessor {
      * @return the spawned entity instance.
      */
     @NotNull
-    public <E extends Entity> E spawnEntity(@NotNull Location loc, @NotNull EntityType<E> type, boolean randomizeData);
+    public <E extends Entity> E spawnEntity(@NotNull Location loc, @NotNull EntityType.Typed<E> type, boolean randomizeData);
 
     /**
      * Get a list of all entities in this RegionAccessor

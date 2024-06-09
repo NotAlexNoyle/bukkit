@@ -2,6 +2,7 @@ package org.bukkit.entity;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import java.util.Locale;
 import org.bukkit.DyeColor;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
@@ -47,7 +48,7 @@ public interface Cat extends Tameable, Sittable {
     /**
      * Represents the various different cat types there are.
      */
-    abstract class Type extends OldEnum<Type> implements Keyed {
+    abstract class Type implements OldEnum<Type>, Keyed {
         public static final Type TABBY = getType("tabby");
         public static final Type BLACK = getType("black");
         public static final Type RED = getType("red");
@@ -76,7 +77,7 @@ public interface Cat extends Tameable, Sittable {
         @NotNull
         @Deprecated
         public static Type valueOf(@NotNull String name) {
-            Type type = Registry.CAT_VARIANT.get(NamespacedKey.fromString(name.toLowerCase()));
+            Type type = Registry.CAT_VARIANT.get(NamespacedKey.fromString(name.toLowerCase(Locale.ROOT)));
             Preconditions.checkArgument(type != null, "No cat type found with the name %s", name);
             return type;
         }

@@ -1,8 +1,10 @@
 package org.bukkit;
 
+import org.bukkit.block.BlockType;
+
 /**
  * Represents the different types of skulls.
- * @deprecated check {@link org.bukkit.block.BlockType} instead
+ * @deprecated check {@link BlockType} instead
  */
 @Deprecated
 public enum SkullType {

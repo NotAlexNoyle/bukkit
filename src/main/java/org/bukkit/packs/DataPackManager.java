@@ -57,7 +57,9 @@ public interface DataPackManager {
      * @param itemType ItemType to check
      * @param world World to check
      * @return {@code True} if the ItemType is enabled
+     * @apiNote this method is not ready for public usage yet
      */
+    @ApiStatus.Internal
     public boolean isEnabledByFeature(@NotNull ItemType itemType, @NotNull World world);
 
     /**
@@ -66,8 +68,10 @@ public interface DataPackManager {
      * @param blockType BlockType to check
      * @param world World to check
      * @return {@code True} if the BlockType is enabled
+     * @apiNote this method is not ready for public usage yet
      */
-    public boolean isEnabledByFeature(@NotNull BlockType<?> blockType, @NotNull World world);
+    @ApiStatus.Internal
+    public boolean isEnabledByFeature(@NotNull BlockType blockType, @NotNull World world);
 
     /**
      * Gets if the EntityType is enabled for use by the Features in World.
@@ -76,5 +80,5 @@ public interface DataPackManager {
      * @param world World to check
      * @return {@code True} if the type of entity is enabled
      */
-    public boolean isEnabledByFeature(@NotNull EntityType<?> entityType, @NotNull World world);
+    public boolean isEnabledByFeature(@NotNull EntityType entityType, @NotNull World world);
 }
