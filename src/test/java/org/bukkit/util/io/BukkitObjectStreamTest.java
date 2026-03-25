@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.Base64;
 import java.util.List;
 import java.util.stream.Stream;
 import org.bukkit.Color;
@@ -19,7 +20,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
 
 public class BukkitObjectStreamTest {
 
@@ -88,7 +88,7 @@ public class BukkitObjectStreamTest {
             }
         }
 
-        final byte[] preEncodedArray = Base64Coder.decode(preEncoded);
+        final byte[] preEncodedArray = Base64.getDecoder().decode(preEncoded);
 
         final Object readBack;
         final Object encoded;
@@ -149,7 +149,7 @@ public class BukkitObjectStreamTest {
             }
         }
 
-        final String string = new String(Base64Coder.encode(out.toByteArray()));
+        final String string = Base64.getEncoder().encodeToString(out.toByteArray());
         try {
             assertThat(preEncoded, is(string));
         } catch (Throwable t) {
