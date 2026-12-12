@@ -69,21 +69,7 @@
         <dependency>
             <groupId>org.apache.maven</groupId>
             <artifactId>maven-resolver-provider</artifactId>
-            <version>3.9.16</version>
-            <scope>provided</scope>
-        </dependency>
-        <!-- not part of the API proper -->
-        <dependency>
-            <groupId>org.apache.maven.resolver</groupId>
-            <artifactId>maven-resolver-connector-basic</artifactId>
-            <version>1.9.27</version>
-            <scope>provided</scope>
-        </dependency>
-        <!-- not part of the API proper -->
-        <dependency>
-            <groupId>org.apache.maven.resolver</groupId>
-            <artifactId>maven-resolver-transport-http</artifactId>
-            <version>1.9.27</version>
+            <version>3.10.3</version>
             <scope>provided</scope>
         </dependency>
         <!-- annotations -->
